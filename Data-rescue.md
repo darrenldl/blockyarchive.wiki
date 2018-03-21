@@ -1,7 +1,15 @@
-## First step
-#### If your drive is failing
-Do **not** use rsbx directly to try to read data from a failing drive.
+## Data retrieval
+### If your drive is failing
+Do **NOT** use rsbx directly to try to read data from a failing drive.
 
 `ddrescue` is capable of doing smart reads of drives in order to retrieve as much data as possible before the drive fails completely. rsbx only does a naive linear scan of the file, and may cause the drive to die much earlier compared to using ddrescue.
 
 Use `ddrescue` or equivalent software to image your disk first, then use rsbx to work on the image file with rescue mode.
+
+## Sorting data
+Data rescued by rescue mode are valid SBX containers, but the blocks may not be in the original order.
+
+You can fix this by sort mode, this will write out a sorted container using blocks of the input container.
+
+## Repairing data
+If your container uses an error correction capable SBX version, then you can invoke the repair mode to try to repair the container.
