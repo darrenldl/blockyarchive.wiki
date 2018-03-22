@@ -8,7 +8,7 @@ If you need to do more than info lookup, and need to know the exact behaviour of
 The specification is reviewed and updated on a best effort basis periodically. This means the specs is normally very accurate as rsbx's code base does not(and should not) change much. If you need to rely on the specs for critical purposes, feel free to open an issue to request a specs review.
 
 ## Encode
-Encode command with most options shown
+Encode command with most options used
 
 `rsbx encode INFILE OUT --sbx-version VERSION --hash-type HASH --rs-data DATA --rs-parity PARITY --burst BURST`
 
@@ -47,9 +47,110 @@ List of hash algorithms supported : `sha1`, `sha256(default)`, `sha512`, `blake2
 
 The list can also be seen by invoking `rsbx encode --help`.
 
+#### Basic data calculation
+Invoking encode mode with the flag `--info-only` will invoke a dry run - rsbx displays some information regarding the output container then exit.
+
+Sample output
+```
+File name                : test
+SBX container name       : test.sbx
+SBX container version    : 1
+SBX container block size : 512
+SBX container data  size : 496
+File size                : 0
+SBX container size       : 512
+File modification time   : 2018-03-22 13:45:30 (UTC)  2018-03-23 00:45:30 (Local)
+```
+
+The information is not very detailed by design, if you need more information, see calc mode below.
+
 ## Decode
+Typical invocation
+
+`rsbx decode CONTAINER OUT`
+
+#### Output file path determination
+- if OUT is not provided
+  - the file name stored(if present) in the SBX container is used
+- else
+  - if OUT is a directory
+    - final output path will be OUT/STORED_NAME
+  - else
+    - OUT is used directly
+
+Data is not repaired in this mode, you will need to invoke repair mode(see below) in order to repair should the decoding fail.
+
 ## Calc
+Calc command with most options used
+
+`rsbx calc FILE_SIZE --sbx-version VERSION --rs-data DATA --rs-parity PARITY --burst BURST`
+
+Sample run
+
+```
+[darren@darren_laptop tests]$ rsbx calc 1234 --sbx-version 17 --rs-data 10 --rs-parity 2
+SBX container general info
+========================================
+    SBX container version        : 17 (0x11)
+    SBX container block size     : 512
+    SBX container data  size     : 496
+
+SBX block distribution
+========================================
+    Metadata    block count      : 3
+    Data only   block count      : 10
+    Data parity block count      : 2
+    Total       block count      : 15
+
+Error correction info
+========================================
+    RS data   shard count        : 10
+    RS parity shard count        : 2
+    Burst error resistance level : 0
+
+Error correction parameters interpretation
+========================================
+    The container can tolerate corruption of 2 SBX blocks(totalling 1024 bytes) in
+    every set of 12 consecutive blocks(6144 bytes).
+
+File and container size
+========================================
+    File size                    : 1234
+    SBX container size           : 7680
+```
+
 ## Check
+Typical command invocation
+
+`rsbx check CONTAINER`
+
+You may find the verbose flag especially useful in this mode, as it will display the exact locations of the blocks that failed the check.
+
+Sample run with verbose flag
+```
+[darren@darren_laptop tests]$ rsbx check test.sbx -v
+Press Ctrl-C to interrupt
+Reference block scanning progress
+Time elapsed : 00:00:00  Average rate :      2K bytes/s
+
+Using metadata block as reference block, located at byte 0 (0x0)
+
+SBX block checking progress
+Block failed check, version : 17, block size : 512, at byte 1024 (0x400)
+Block failed check, version : 17, block size : 512, at byte 1536 (0x600)
+Block failed check, version : 17, block size : 512, at byte 8192512 (0x7D0200)
+Block failed check, version : 17, block size : 512, at byte 8193024 (0x7D0400)
+
+Time elapsed : 00:00:00  Average rate :    254K bytes/s                                     
+SBX version                              : 17
+Block size used in checking              : 512
+Number of blocks processed               : 25383
+Number of blocks passed check (metadata) : 2
+Number of blocks passed check (data)     : 25377
+Number of blocks failed check            : 4
+Time elapsed                             : 00:00:00
+```
+
 ## Repair
 ## Show
 ## Rescue
