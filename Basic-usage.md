@@ -152,5 +152,53 @@ Time elapsed                             : 00:00:00
 ```
 
 ## Repair
+Typical command invocation
+
+`rsbx repair CONTAINER`
+
+The command will display a warning message about risk of repair mode, as the mode modifies the container in-place. This may damage the container further and prohibit further analysis and repairs. It is best to make a backup copy of the container before trying to repair.
+
+You may find the verbose flag especially useful in this mode, as it will display all the repairs, and whether the repairs were successful or not.
+
+Sample run
+```
+[darren@darren_laptop tests]$ rsbx repair test.sbx -v
+Warning :
+
+   Repair mode modifies the SBX container in-place.
+
+   This may cause further damage to the container and prohibit further
+   data recovery if incorrect automatic repairs are made.
+
+   It is advisable to make a copy of the container and work on the copy
+   rather than repairing the original container directly.
+
+Do you wish to continue? [y/N] y
+Press Ctrl-C to interrupt
+Reference block scanning progress
+Time elapsed : 00:00:00  Average rate :      2K bytes/s
+
+Using metadata block as reference block, located at byte 0 (0x0)
+
+Using burst error resistance level 0 for output container
+
+SBX block repairing progress
+Repair successful for block set [1..=12], repaired block no. : 1                             
+Repair successful for block set [15997..=16008], repaired block no. : 15999, 16000
+
+Time elapsed : 00:00:00  Average rate :    222K blocks/s
+SBX version                              : 17
+Block size used in checking              : 512
+Number of blocks processed               : 25383
+Number of blocks processed (metadata)    : 2
+Number of blocks processed (data)        : 25377
+Number of blocks failed to process       : 4
+Number of blocks repaired (metadata)     : 1
+Number of blocks repaired (data)         : 3
+Number of blocks failed to repair (data) : 0
+Time elapsed                             : 00:00:00
+All corrupted/missing blocks were repaired successfully
+```
+
 ## Show
 ## Rescue
