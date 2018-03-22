@@ -241,3 +241,37 @@ Time elapsed : 00:00:00  Average rate :      2K bytes/s
 ```
 
 ## Rescue
+Typical command run
+
+`rsbx rescue DISK_IMAGE RESCUE_DIR LOGFILE`
+
+LOGFILE allows you to resume your progress similar.
+
+Rescue mode is similar to ddrescue in usage, but rsbx only scans linearly and does not have algorithms for extracting as much data as possible from a failing disk. If you have a failing drive, **DO NOT** use rsbx directly on the failing disk, use proper imaging software.
+
+Rescue mode extracts all versions of SBX blocks and store them as `RESCUE_DIR/UID` where the UID is the file uid of the SBX container.
+
+Sample run
+```
+[darren@darren_laptop tests]$ rsbx rescue disk.img rescue_dir log
+Press Ctrl-C to interrupt
+Data rescue progress
+Time elapsed : 00:00:00  Average rate :  38.20M bytes/s                                     
+Number of bytes processed             : 12996096
+Number of blocks processed            : 25377
+Number of blocks processed (metadata) : 3
+Number of blocks processed (data)     : 25374
+```
+Rescued data
+```
+[darren@darren_laptop tests]$ ls rescue_dir/
+CC3181EA0FD5
+```
+Log file content
+```
+[darren@darren_laptop tests]$ cat log 
+bytes_processed=12996096
+blocks_processed=25377
+meta_blocks_processed=3
+data_blocks_processed=25374
+```
