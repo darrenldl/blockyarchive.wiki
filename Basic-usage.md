@@ -178,35 +178,31 @@ Warning :
 Do you wish to continue? [y/N] y
 Press Ctrl-C to interrupt
 Reference block scanning progress
-Time elapsed : 00:00:00  Average rate :      3K bytes/s                                     
+Time elapsed : 00:00:00  Average rate :      3K bytes/s
 
 Using metadata block as reference block, located at byte 512 (0x200)
 
 Using burst error resistance level 0 for output container
 
 SBX block repairing progress
-Repair successful for block set [1369..=1380], repaired block no. : 1379 at byte 707072 (0xACA00)
-, 1380 at byte 707584 (0xACC00)
+Repair successful for block set [6421..=6432], repaired block no. : 6427 at byte 3291648 (0x323A00)
+6428 at byte 3292160 (0x323C00)
 Repair failed     for block set [10945..=10956], failed   block no. : 10951 at byte 5607936 (0x559200)
-, 10953 at byte 5608960 (0x559600)
-, 10955 at byte 5609984 (0x559A00)
+10953 at byte 5608960 (0x559600)
+10955 at byte 5609984 (0x559A00)
 Repair failed     for block set [14521..=14532], failed   block no. : 14522 at byte 7436288 (0x717800)
-, 14523 at byte 7436800 (0x717A00)
-, 14524 at byte 7437312 (0x717C00)
-Repair successful for block set [21373..=21384], repaired block no. : 21380 at byte 10947584 (0xA70C00)
-Repair successful for block set [24853..=24864], repaired block no. : 24856 at byte 12727296 (0xC23400)
-, 24857 at byte 12727808 (0xC23600)
-Repair successful for block set [25369..=25380], repaired block no. : 25380 at byte 12995584 (0xC64C00)
-                                                                                             
-Time elapsed : 00:00:00  Average rate :    211K blocks/s                                     
+14523 at byte 7436800 (0x717A00)
+14524 at byte 7437312 (0x717C00)
+
+Time elapsed : 00:00:00  Average rate :    223K blocks/s
 SBX version                              : 17
 Block size used in checking              : 512
 Number of blocks processed               : 25383
 Number of blocks processed (metadata)    : 2
-Number of blocks processed (data)        : 25368
-Number of blocks failed to process       : 13
+Number of blocks processed (data)        : 25372
+Number of blocks failed to process       : 9
 Number of blocks repaired (metadata)     : 1
-Number of blocks repaired (data)         : 6
+Number of blocks repaired (data)         : 2
 Number of blocks failed to repair (data) : 6
 Time elapsed                             : 00:00:00
 Some repairs failed
