@@ -158,6 +158,8 @@ Typical command invocation
 
 The command will display a warning message about risk of repair mode, as the mode modifies the container in-place. This may damage the container further and prohibit further analysis and repairs. It is best to make a backup copy of the container before trying to repair.
 
+If you only want to see if repairs would be successful, you can supply the `--dry-run` flag, then all repairs will only be done in memory, and the container is not modified.
+
 You may find the verbose flag especially useful in this mode, as it will display all the repairs, and whether the repairs were successful or not.
 
 Sample run
@@ -176,28 +178,38 @@ Warning :
 Do you wish to continue? [y/N] y
 Press Ctrl-C to interrupt
 Reference block scanning progress
-Time elapsed : 00:00:00  Average rate :      2K bytes/s
+Time elapsed : 00:00:00  Average rate :      3K bytes/s                                     
 
-Using metadata block as reference block, located at byte 0 (0x0)
+Using metadata block as reference block, located at byte 512 (0x200)
 
 Using burst error resistance level 0 for output container
 
 SBX block repairing progress
-Repair successful for block set [1..=12], repaired block no. : 1                             
-Repair successful for block set [15997..=16008], repaired block no. : 15999, 16000
-
-Time elapsed : 00:00:00  Average rate :    222K blocks/s
+Repair successful for block set [1369..=1380], repaired block no. : 1379 at byte 707072 (0xACA00)
+, 1380 at byte 707584 (0xACC00)
+Repair failed     for block set [10945..=10956], failed   block no. : 10951 at byte 5607936 (0x559200)
+, 10953 at byte 5608960 (0x559600)
+, 10955 at byte 5609984 (0x559A00)
+Repair failed     for block set [14521..=14532], failed   block no. : 14522 at byte 7436288 (0x717800)
+, 14523 at byte 7436800 (0x717A00)
+, 14524 at byte 7437312 (0x717C00)
+Repair successful for block set [21373..=21384], repaired block no. : 21380 at byte 10947584 (0xA70C00)
+Repair successful for block set [24853..=24864], repaired block no. : 24856 at byte 12727296 (0xC23400)
+, 24857 at byte 12727808 (0xC23600)
+Repair successful for block set [25369..=25380], repaired block no. : 25380 at byte 12995584 (0xC64C00)
+                                                                                             
+Time elapsed : 00:00:00  Average rate :    211K blocks/s                                     
 SBX version                              : 17
 Block size used in checking              : 512
 Number of blocks processed               : 25383
 Number of blocks processed (metadata)    : 2
-Number of blocks processed (data)        : 25377
-Number of blocks failed to process       : 4
+Number of blocks processed (data)        : 25368
+Number of blocks failed to process       : 13
 Number of blocks repaired (metadata)     : 1
-Number of blocks repaired (data)         : 3
-Number of blocks failed to repair (data) : 0
+Number of blocks repaired (data)         : 6
+Number of blocks failed to repair (data) : 6
 Time elapsed                             : 00:00:00
-All corrupted/missing blocks were repaired successfully
+Some repairs failed
 ```
 
 ## Show
