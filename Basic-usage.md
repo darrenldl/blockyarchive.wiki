@@ -7,6 +7,9 @@ If you need to do more than info lookup, and need to know the exact behaviour of
 
 The specification is reviewed and updated on a best effort basis periodically. This means the specs is normally very accurate as rsbx's code base does not(and should not) change much. If you need to rely on the specs for critical purposes, feel free to open an issue to request a specs review.
 
+## General behaviour
+All behaviours of rsbx are designed to be as reasonable as possible, and all modes support graceful handling of Ctrl-C.
+
 ## Encode
 Encode command with most options used
 
@@ -209,4 +212,32 @@ Some repairs failed
 ```
 
 ## Show
+Typical command invocation
+
+`rsbx show CONTAINER`
+
+This handles all 6 versions of SBX blocks.
+
+By default it stops after finding the first metadata block. You can supply the flag `--show-all` to make it go through the entire file.
+
+Sample run
+```
+[darren@darren_laptop tests]$ rsbx show test.sbx
+Press Ctrl-C to interrupt
+Metadata block scanning progress
+Found at byte          : 0 (0x0)
+
+File UID               : CC3181EA0FD5
+File name              : test
+SBX container name     : test.sbx
+SBX container version  : 17 (0x11)
+RS data shard count    : 10
+RS parity shard count  : 2
+File size              : 10485760
+File modification time : 2018-03-22 14:05:21 (UTC)  2018-03-23 01:05:21 (Local)
+SBX encoding time      : 2018-03-22 14:05:38 (UTC)  2018-03-23 01:05:38 (Local)
+Hash                   : SHA256 - e5b844cc57f57094ea4585e235f36c78c1cd222262bb89d53c94dcb4d6b3e55d
+Time elapsed : 00:00:00  Average rate :      2K bytes/s
+```
+
 ## Rescue
