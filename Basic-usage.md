@@ -9,9 +9,9 @@ The specification is reviewed and updated on a best effort basis periodically. T
 
 ## Encode
 Encode command with most options shown
-```
-rsbx encode INFILE OUT --sbx-version VERSION --hash-type HASH --rs-data DATA --rs-parity PARITY --burst BURST
-```
+
+`rsbx encode INFILE OUT --sbx-version VERSION --hash-type HASH --rs-data DATA --rs-parity PARITY --burst BURST`
+
 DATA, PARITY, BURST are ignored if the VERSION is not one of 17, 18, 19.
 
 #### Output file path determination
