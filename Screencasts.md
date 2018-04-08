@@ -3,6 +3,10 @@
 ## Check
 
 ## Decode
+Decoding SBX container w/o error recovery
+[![asciicast](https://asciinema.org/a/174981.png)](https://asciinema.org/a/174981)
+Decoding SBX container with error recovery
+[![asciicast](https://asciinema.org/a/174983.png)](https://asciinema.org/a/174983)
 
 ## Encode
 With default options
