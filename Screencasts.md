@@ -1,4 +1,8 @@
 ## Calc
+Calculating info for SBX container w/o error recovery
+[![asciicast](https://asciinema.org/a/174992.png)](https://asciinema.org/a/174992)
+Calculating info for SBX container with error recovery
+[![asciicast](https://asciinema.org/a/174998.png)](https://asciinema.org/a/174998)
 
 ## Check
 Checking SBX container w/o error recovery
