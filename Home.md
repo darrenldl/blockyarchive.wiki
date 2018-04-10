@@ -1,1 +1,4 @@
-Welcome to the rust-SeqBox wiki!
+Construction in progress.
+
+## Contributions
+If rsbx has been useful to you and maybe even saved your data in some disaster, considering adding your use case to this wiki as reference for others. If you've written an article/blog/etc about rsbx, you are welcome to add your link to the wiki as well.
