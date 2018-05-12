@@ -1,4 +1,4 @@
-Various helper scripts/programs are hosted in the [rsbx-helpers](https://github.com/darrenldl/rsbx-helpers) repo.
+Various helper scripts/programs are hosted in the [rsbx-helpers](https://github.com/darrenldl/rsbx-helpers) repo. You can visit the [wiki](https://github.com/darrenldl/rsbx-helpers/wiki) here
 
 The helpers cater to some special usages limited in scope(not everyday operation), or serve as an expansion to rsbx.
 
