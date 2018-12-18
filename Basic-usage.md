@@ -1,24 +1,24 @@
 ## Notes
-Since rsbx is designed to be very self-contained for user to carry around easily, there are a lot of built in facilities like help messages, `calc` mode, and `encode` mode with `--info-only` flag, which should satisfy your need most of the time.
+Since blkar is designed to be very self-contained for user to carry around easily, there are a lot of built in facilities like help messages, `calc` mode, and `encode` mode with `--info-only` flag, which should satisfy your need most of the time.
 
 You should be able to find most of the usage info mentioned in this document in the help messages as well.
 
-If you need to do more than info lookup, and need to know the exact behaviour of rsbx in different scenarios, consult the [rsbx specification](https://github.com/darrenldl/rust-SeqBox/blob/master/RSBX_SPECS.md).
+If you need to do more than info lookup, and need to know the exact behaviour of rsbx in different scenarios, consult the [blkar specification](https://github.com/darrenldl/rust-SeqBox/blob/master/BLKAR_SPECS.md).
 
-The specification is reviewed and updated on a best effort basis periodically. This means the specs is normally very accurate as rsbx's code base does not(and should not) change much. If you need to rely on the specs for critical purposes, feel free to open an issue to request a specs review.
+The specification is reviewed and updated on a best effort basis periodically. This means the specs is normally very accurate as blkar's code base does not(and should not) change much. If you need to rely on the specs for critical purposes, feel free to open an issue to request a specs review.
 
 ## General behaviour
-All behaviours of rsbx are designed to be as reasonable as possible, and all modes support graceful handling of Ctrl-C.
+All behaviours of blkar are designed to be as reasonable as possible, and all modes support graceful handling of Ctrl-C.
 
 ## Encode
 Encode command with most options used
 
-`rsbx encode INFILE OUT --sbx-version VERSION --hash-type HASH --rs-data DATA --rs-parity PARITY --burst BURST`
+`blkar encode INFILE OUT --sbx-version VERSION --hash-type HASH --rs-data DATA --rs-parity PARITY --burst BURST`
 
 DATA, PARITY, BURST are ignored if the VERSION is not one of 17, 18, 19.
 
 #### Output file path determination
-rsbx attempts to do smart output file name computation, the full decision tree of how the final output path is calculated is shown below
+blkar attempts to do smart output file name computation, the full decision tree of how the final output path is calculated is shown below
 - if OUT does not exist
   - OUT is used directly
 - else
@@ -30,9 +30,9 @@ rsbx attempts to do smart output file name computation, the full decision tree o
 #### Error correction configuration
 In error correction enabled versions(17, 18, 19), $DATA SBX data blocks are followed by $PARITY SBX parity blocks, this forms a single block set. For every block set, you can lose up to $PARITY blocks. Metadata blocks are also duplicated $PARITY times as well.
 
-Invoke rsbx calc mode(see below) for a more thorough explanation of a certain configuration, or see [here](https://github.com/darrenldl/rust-SeqBox/blob/master/SBX_FORMAT.md#for-versions--170x11-180x12-190x13) for more details on the container format.
+Invoke blkar calc mode(see below) for a more thorough explanation of a certain configuration, or see [here](https://github.com/darrenldl/blockyarchive/blob/master/SBX_FORMAT.md#for-versions--170x11-180x12-190x13) for more details on the container format.
 
-$BURST indicates the burst error resistance level. It essentially means the container can tolerate $PARITY burst errors in every block set, and each burst error may be up to $BURST SBX blocks. See [here](https://github.com/darrenldl/rust-SeqBox/blob/master/SBX_FORMAT.md#block-set-interleaving-scheme) for more details on how block sets are interleaved to achieve this.
+$BURST indicates the burst error resistance level. It essentially means the container can tolerate $PARITY burst errors in every block set, and each burst error may be up to $BURST SBX blocks. See [here](https://github.com/darrenldl/blockyarchive/blob/master/SBX_FORMAT.md#block-set-interleaving-scheme) for more details on how block sets are interleaved to achieve this.
 
 #### Tables and lists
 Table of features of the different features. The table can also be seen by invoking `rsbx encode --help`.
@@ -48,10 +48,10 @@ Table of features of the different features. The table can also be seen by invok
 
 List of hash algorithms supported : `sha1`, `sha256(default)`, `sha512`, `blake2b-512`.
 
-The list can also be seen by invoking `rsbx encode --help`.
+The list can also be seen by invoking `blkar encode --help`.
 
 #### Basic data calculation
-Invoking encode mode with the flag `--info-only` will invoke a dry run - rsbx displays some information regarding the output container then exit.
+Invoking encode mode with the flag `--info-only` will invoke a dry run - blkar displays some information regarding the output container then exit.
 
 Sample output
 ```
@@ -70,7 +70,7 @@ The information is not very detailed by design, if you need more information, se
 ## Decode
 Typical invocation
 
-`rsbx decode CONTAINER OUT`
+`blkar decode CONTAINER OUT`
 
 #### Output file path determination
 - if OUT is not provided
@@ -81,17 +81,17 @@ Typical invocation
   - else
     - OUT is used directly
 
-Data is not repaired in this mode, you will need to invoke repair mode(see below) in order to repair should the decoding fail.
+Data is not repaired in this mode, you will need to invoke repair mode (see below) in order to repair should the decoding fail.
 
 ## Calc
 Calc command with most options used
 
-`rsbx calc FILE_SIZE --sbx-version VERSION --rs-data DATA --rs-parity PARITY --burst BURST`
+`blkar calc FILE_SIZE --sbx-version VERSION --rs-data DATA --rs-parity PARITY --burst BURST`
 
 Sample run
 
 ```
-[darren@darren_laptop tests]$ rsbx calc 1234 --sbx-version 17 --rs-data 10 --rs-parity 2
+[darren@darren_laptop tests]$ blkar calc 1234 --sbx-version 17 --rs-data 10 --rs-parity 2
 SBX container general info
 ========================================
     SBX container version        : 17 (0x11)
@@ -113,8 +113,8 @@ Error correction info
 
 Error correction parameters interpretation
 ========================================
-    The container can tolerate corruption of 2 SBX blocks(totalling 1024 bytes) in
-    every set of 12 consecutive blocks(6144 bytes).
+    The container can tolerate corruption of 2 SBX blocks (totalling 1024 bytes) in
+    every set of 12 consecutive blocks (6144 bytes).
 
 File and container size
 ========================================
@@ -125,13 +125,13 @@ File and container size
 ## Check
 Typical command invocation
 
-`rsbx check CONTAINER`
+`blkar check CONTAINER`
 
 You may find the verbose flag especially useful in this mode, as it will display the exact locations of the blocks that failed the check.
 
 Sample run with verbose flag
 ```
-[darren@darren_laptop tests]$ rsbx check test.sbx -v
+[darren@darren_laptop tests]$ blkar check test.sbx -v
 Press Ctrl-C to interrupt
 Reference block scanning progress
 Time elapsed : 00:00:00  Average rate :      2K bytes/s
