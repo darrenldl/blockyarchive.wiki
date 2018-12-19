@@ -3,7 +3,7 @@ Since blkar is designed to be very self-contained for user to carry around easil
 
 You should be able to find most of the usage info mentioned in this document in the help messages as well.
 
-If you need to do more than info lookup, and need to know the exact behaviour of rsbx in different scenarios, consult the [blkar specification](https://github.com/darrenldl/rust-SeqBox/blob/master/BLKAR_SPECS.md).
+If you need to do more than info lookup, and need to know the exact behaviour of rsbx in different scenarios, consult the [blkar specification](https://github.com/darrenldl/blockyarchive/blob/master/BLKAR_SPECS.md).
 
 The specification is reviewed and updated on a best effort basis periodically. This means the specs is normally very accurate as blkar's code base does not(and should not) change much. If you need to rely on the specs for critical purposes, feel free to open an issue to request a specs review.
 
