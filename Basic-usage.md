@@ -153,7 +153,7 @@ Block failed check, version : 17, block size : 512, at byte 220160 (0x35C00)
 Block failed check, version : 17, block size : 512, at byte 507904 (0x7C000)
 Block failed check, version : 17, block size : 512, at byte 625664 (0x98C00)
 Block failed check, version : 17, block size : 512, at byte 955392 (0xE9400)
-                                                                                                   
+
 Time elapsed : 00:00:00  Average rate :     25K bytes/s
 SBX version                              : 17
 Block size used in checking              : 512
