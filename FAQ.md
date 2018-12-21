@@ -4,6 +4,8 @@
 ## Should I use this or parchive2?
 Depends on if you care more about sector level data recovery or error correction. Using SBX versions 17, 18, 19 will give you some level of error correction capability, but still nowhere near what parchive2 can provide (see above). SBX's strength lies in its simplicity (encoding and decoding operations are fast), and is designed with sector level data recovery in mind.
 
+With sufficiently high burst error resistance level, blkar might suffice in the specific scenario you have in mind. But you should plan carefully regardless of the tool you pick.
+
 ## I have something really important, what should I use?
 Ideally you would use both, as parchive2 does not facilitate sector level data recovery, but the SBX format does. By using parchive2 and any SBX version not RS enabled (versions 1, 2, 3), you get both easy sector level recovery and powerful error correction capability for your file. See [extremely resilient archive](https://github.com/darrenldl/blockyarchive/wiki/Extremely-resilient-archive) for more info on this.
 
