@@ -55,14 +55,15 @@ Invoking encode mode with the flag `--info-only` will invoke a dry run - blkar d
 
 Sample output
 ```
+[darren@darren_laptop tests]$ blkar encode test --info-only
 File name                : test
 SBX container name       : test.sbx
 SBX container version    : 1
 SBX container block size : 512
 SBX container data  size : 496
-File size                : 0
-SBX container size       : 512
-File modification time   : 2018-03-22 13:45:30 (UTC)  2018-03-23 00:45:30 (Local)
+File size                : 1048576
+SBX container size       : 1083392
+File modification time   : 2018-12-21 10:12:45 (UTC)  2018-12-21 21:12:45 (Local)
 ```
 
 The information is not very detailed by design, if you need more information, see calc mode below.
@@ -94,7 +95,7 @@ Sample run
 [darren@darren_laptop tests]$ blkar calc 1234 --sbx-version 17 --rs-data 10 --rs-parity 2
 SBX container general info
 ========================================
-    SBX container version        : 17 (0x11)
+    SBX container version        : 17
     SBX container block size     : 512
     SBX container data  size     : 496
 
@@ -113,8 +114,13 @@ Error correction info
 
 Error correction parameters interpretation
 ========================================
-    The container can tolerate corruption of 2 SBX blocks (totalling 1024 bytes) in
-    every set of 12 consecutive blocks (6144 bytes).
+    The container can tolerate 2 SBX block corruptions
+    in any block set.
+
+    A block set consists of 12 blocks (6144 bytes).
+
+    In total, 2 blocks(1024 bytes) may be corrupted in
+    any block set.
 
 File and container size
 ========================================
@@ -134,22 +140,22 @@ Sample run with verbose flag
 [darren@darren_laptop tests]$ blkar check test.sbx -v
 Press Ctrl-C to interrupt
 Reference block scanning progress
-Time elapsed : 00:00:00  Average rate :      2K bytes/s
+Time elapsed : 00:00:00  Average rate :      3K bytes/s                                               
 
-Using metadata block as reference block, located at byte 0 (0x0)
+Using metadata block as reference block, SBX version 17, located at byte 512 (0x200)
 
 SBX block checking progress
-Block failed check, version : 17, block size : 512, at byte 1024 (0x400)
-Block failed check, version : 17, block size : 512, at byte 1536 (0x600)
-Block failed check, version : 17, block size : 512, at byte 8192512 (0x7D0200)
-Block failed check, version : 17, block size : 512, at byte 8193024 (0x7D0400)
-
-Time elapsed : 00:00:00  Average rate :    254K bytes/s
+Block failed check, version : 17, block size : 512, at byte 0 (0x0)                                
+Block failed check, version : 17, block size : 512, at byte 211968 (0x33C00)                       
+Block failed check, version : 17, block size : 512, at byte 376832 (0x5C000)                       
+Block failed check, version : 17, block size : 512, at byte 829952 (0xCAA00)                       
+                                                                                                   
+Time elapsed : 00:00:00  Average rate :     25K bytes/s                                            
 SBX version                              : 17
 Block size used in checking              : 512
-Number of blocks processed               : 25383
+Number of blocks processed               : 2547
 Number of blocks passed check (metadata) : 2
-Number of blocks passed check (data)     : 25377
+Number of blocks passed check (data)     : 2541
 Number of blocks failed check            : 4
 Time elapsed                             : 00:00:00
 ```
