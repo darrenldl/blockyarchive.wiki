@@ -140,30 +140,34 @@ Sample run with verbose flag
 [darren@darren_laptop tests]$ blkar check test.sbx -v
 Press Ctrl-C to interrupt
 Reference block scanning progress
-Time elapsed : 00:00:00  Average rate :      3K bytes/s                                               
+Time elapsed : 00:00:00  Average rate :      2K bytes/s                                               
 
-Using metadata block as reference block, SBX version 17, located at byte 512 (0x200)
+Using metadata block as reference block, SBX version 17, located at byte 0 (0x0)
 
 SBX block checking progress
-Block failed check, version : 17, block size : 512, at byte 0 (0x0)                                
-Block failed check, version : 17, block size : 512, at byte 211968 (0x33C00)                       
-Block failed check, version : 17, block size : 512, at byte 376832 (0x5C000)                       
-Block failed check, version : 17, block size : 512, at byte 829952 (0xCAA00)                       
+Block failed check, version : 17, block size : 512, at byte 512 (0x200)                            
+Block failed check, version : 17, block size : 512, at byte 1536 (0x600)                           
+Block failed check, version : 17, block size : 512, at byte 2048 (0x800)                           
+Block failed check, version : 17, block size : 512, at byte 2560 (0xA00)                           
+Block failed check, version : 17, block size : 512, at byte 220160 (0x35C00)                       
+Block failed check, version : 17, block size : 512, at byte 507904 (0x7C000)                       
+Block failed check, version : 17, block size : 512, at byte 625664 (0x98C00)                       
+Block failed check, version : 17, block size : 512, at byte 955392 (0xE9400)                       
                                                                                                    
 Time elapsed : 00:00:00  Average rate :     25K bytes/s                                            
 SBX version                              : 17
 Block size used in checking              : 512
 Number of blocks processed               : 2547
 Number of blocks passed check (metadata) : 2
-Number of blocks passed check (data)     : 2541
-Number of blocks failed check            : 4
+Number of blocks passed check (data)     : 2537
+Number of blocks failed check            : 8
 Time elapsed                             : 00:00:00
 ```
 
 ## Repair
 Typical command invocation
 
-`rsbx repair CONTAINER`
+`blkar repair CONTAINER`
 
 The command will display a warning message about risk of repair mode, as the mode modifies the container in-place. This may damage the container further and prohibit further analysis and repairs. It is best to make a backup copy of the container before trying to repair.
 
@@ -173,46 +177,47 @@ You may find the verbose flag especially useful in this mode, as it will display
 
 Sample run
 ```
-[darren@darren_laptop tests]$ rsbx repair test.sbx -v
+[darren@darren_laptop tests]$ blkar repair test.sbx -v
 Warning :
 
-   Repair mode modifies the SBX container in-place.
+    Repair mode modifies the SBX container in-place.
 
-   This may cause further damage to the container and prohibit further
-   data recovery if incorrect automatic repairs are made.
+    This may cause further damage to the container and prohibit further
+    data recovery if incorrect automatic repairs are made.
 
-   It is advisable to make a copy of the container and work on the copy
-   rather than repairing the original container directly.
+    It is advisable to make a copy of the container and work on the copy
+    rather than repairing the original container directly.
 
 Do you wish to continue? [y/N] y
 Press Ctrl-C to interrupt
 Reference block scanning progress
-Time elapsed : 00:00:00  Average rate :      3K bytes/s
+Time elapsed : 00:00:00  Average rate :      2K bytes/s                                               
 
-Using metadata block as reference block, located at byte 512 (0x200)
+Using metadata block as reference block, SBX version 17, located at byte 0 (0x0)
 
-Using burst error resistance level 0 for output container
+Using burst error resistance level 0 for the container
 
 SBX block repairing progress
-Repair successful for block set [6421..=6432], repaired block no. : 6427 at byte 3291648 (0x323A00)
-6428 at byte 3292160 (0x323C00)
-Repair failed     for block set [10945..=10956], failed   block no. : 10951 at byte 5607936 (0x559200)
-10953 at byte 5608960 (0x559600)
-10955 at byte 5609984 (0x559A00)
-Repair failed     for block set [14521..=14532], failed   block no. : 14522 at byte 7436288 (0x717800)
-14523 at byte 7436800 (0x717A00)
-14524 at byte 7437312 (0x717C00)
+Replaced invalid metadata block at 512 (0x200) with reference block                                 
 
-Time elapsed : 00:00:00  Average rate :    223K blocks/s
+Repair failed     for block set [1..=12], failed   block no. : 1 at byte 1536 (0x600)               
+2 at byte 2048 (0x800)
+3 at byte 2560 (0xA00)
+Repair successful for block set [421..=432], repaired block no. : 428 at byte 220160 (0x35C00)      
+Repair successful for block set [985..=996], repaired block no. : 990 at byte 507904 (0x7C000)      
+Repair successful for block set [1213..=1224], repaired block no. : 1220 at byte 625664 (0x98C00)   
+Repair successful for block set [1861..=1872], repaired block no. : 1864 at byte 955392 (0xE9400)   
+
+Time elapsed : 00:00:00  Average rate :     25K blocks/s                                            
 SBX version                              : 17
 Block size used in checking              : 512
-Number of blocks processed               : 25383
-Number of blocks processed (metadata)    : 2
-Number of blocks processed (data)        : 25372
-Number of blocks failed to process       : 9
+Number of blocks processed               : 2547
+Number of blocks passed check (metadata) : 2
+Number of blocks passed check (data)     : 2537
+Number of blocks failed check            : 8
 Number of blocks repaired (metadata)     : 1
-Number of blocks repaired (data)         : 2
-Number of blocks failed to repair (data) : 6
+Number of blocks repaired (data)         : 4
+Number of blocks failed to repair (data) : 3
 Time elapsed                             : 00:00:00
 Some repairs failed
 ```
@@ -220,7 +225,7 @@ Some repairs failed
 ## Show
 Typical command invocation
 
-`rsbx show CONTAINER`
+`blkar show CONTAINER`
 
 This handles all 6 versions of SBX blocks.
 
@@ -228,28 +233,28 @@ By default it stops after finding the first metadata block. You can supply the f
 
 Sample run
 ```
-[darren@darren_laptop tests]$ rsbx show test.sbx
+[darren@darren_laptop tests]$ blkar show test.sbx 
 Press Ctrl-C to interrupt
 Metadata block scanning progress
-Found at byte          : 0 (0x0)
+Found at byte          : 0 (0x0)                                                                      
 
-File UID               : CC3181EA0FD5
+File UID               : 4557A870EFE5
 File name              : test
 SBX container name     : test.sbx
 SBX container version  : 17 (0x11)
 RS data shard count    : 10
 RS parity shard count  : 2
-File size              : 10485760
-File modification time : 2018-03-22 14:05:21 (UTC)  2018-03-23 01:05:21 (Local)
-SBX encoding time      : 2018-03-22 14:05:38 (UTC)  2018-03-23 01:05:38 (Local)
-Hash                   : SHA256 - e5b844cc57f57094ea4585e235f36c78c1cd222262bb89d53c94dcb4d6b3e55d
-Time elapsed : 00:00:00  Average rate :      2K bytes/s
+File size              : 1048576
+File modification time : 2018-12-21 10:12:45 (UTC)  2018-12-21 21:12:45 (Local)
+SBX encoding time      : 2018-12-21 10:19:18 (UTC)  2018-12-21 21:19:18 (Local)
+Hash                   : SHA256 - 3b79b53919149d98e6f9325a143a6cb975d29d608930b348d8ca6814bd0e05d7
+Time elapsed : 00:00:00  Average rate :      2K bytes/s          
 ```
 
 ## Rescue
 Typical command run
 
-`rsbx rescue DISK_IMAGE RESCUE_DIR LOGFILE`
+`blkar rescue DISK_IMAGE RESCUE_DIR LOGFILE`
 
 LOGFILE allows you to resume your progress similar.
 
@@ -259,25 +264,25 @@ Rescue mode extracts all versions of SBX blocks and store them as `RESCUE_DIR/UI
 
 Sample run
 ```
-[darren@darren_laptop tests]$ rsbx rescue disk.img rescue_dir log
+[darren@darren_laptop tests]$ blkar rescue disk.img rescued_data rescue.log
 Press Ctrl-C to interrupt
 Data rescue progress
-Time elapsed : 00:00:00  Average rate :  38.20M bytes/s                                     
-Number of bytes processed             : 12996096
-Number of blocks processed            : 25377
+Time elapsed : 00:00:00  Average rate :  13.55M bytes/s                                               
+Number of bytes processed             : 1355264
+Number of blocks processed            : 2544
 Number of blocks processed (metadata) : 3
-Number of blocks processed (data)     : 25374
+Number of blocks processed (data)     : 2541
 ```
 Rescued data
 ```
-[darren@darren_laptop tests]$ ls rescue_dir/
-CC3181EA0FD5
+[darren@darren_laptop tests]$ ls rescued_data/
+4557A870EFE5
 ```
 Log file content
 ```
-[darren@darren_laptop tests]$ cat log 
-bytes_processed=12996096
-blocks_processed=25377
+[darren@darren_laptop tests]$ cat rescue.log 
+bytes_processed=1355264
+blocks_processed=2544
 meta_blocks_processed=3
-data_blocks_processed=25374
+data_blocks_processed=2541
 ```
