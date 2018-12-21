@@ -12,4 +12,4 @@ Data rescued by rescue mode are valid SBX containers, but the blocks may not be 
 You can fix this by sort mode, this will write out a sorted container using blocks of the input container.
 
 ## Repairing data
-If your container uses an error correction capable SBX version, then you can invoke the repair mode to try to repair the container.
+If your container uses an error correction capable SBX version, then you can invoke the repair mode to try to repair the container. You will need to sort the container prior to repairing.
