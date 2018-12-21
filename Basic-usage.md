@@ -140,21 +140,21 @@ Sample run with verbose flag
 [darren@darren_laptop tests]$ blkar check test.sbx -v
 Press Ctrl-C to interrupt
 Reference block scanning progress
-Time elapsed : 00:00:00  Average rate :      2K bytes/s                                               
+Time elapsed : 00:00:00  Average rate :      2K bytes/s
 
 Using metadata block as reference block, SBX version 17, located at byte 0 (0x0)
 
 SBX block checking progress
-Block failed check, version : 17, block size : 512, at byte 512 (0x200)                            
-Block failed check, version : 17, block size : 512, at byte 1536 (0x600)                           
-Block failed check, version : 17, block size : 512, at byte 2048 (0x800)                           
-Block failed check, version : 17, block size : 512, at byte 2560 (0xA00)                           
-Block failed check, version : 17, block size : 512, at byte 220160 (0x35C00)                       
-Block failed check, version : 17, block size : 512, at byte 507904 (0x7C000)                       
-Block failed check, version : 17, block size : 512, at byte 625664 (0x98C00)                       
-Block failed check, version : 17, block size : 512, at byte 955392 (0xE9400)                       
+Block failed check, version : 17, block size : 512, at byte 512 (0x200)
+Block failed check, version : 17, block size : 512, at byte 1536 (0x600)
+Block failed check, version : 17, block size : 512, at byte 2048 (0x800)
+Block failed check, version : 17, block size : 512, at byte 2560 (0xA00)
+Block failed check, version : 17, block size : 512, at byte 220160 (0x35C00)
+Block failed check, version : 17, block size : 512, at byte 507904 (0x7C000)
+Block failed check, version : 17, block size : 512, at byte 625664 (0x98C00)
+Block failed check, version : 17, block size : 512, at byte 955392 (0xE9400)
                                                                                                    
-Time elapsed : 00:00:00  Average rate :     25K bytes/s                                            
+Time elapsed : 00:00:00  Average rate :     25K bytes/s
 SBX version                              : 17
 Block size used in checking              : 512
 Number of blocks processed               : 2547
@@ -191,24 +191,24 @@ Warning :
 Do you wish to continue? [y/N] y
 Press Ctrl-C to interrupt
 Reference block scanning progress
-Time elapsed : 00:00:00  Average rate :      2K bytes/s                                               
+Time elapsed : 00:00:00  Average rate :      2K bytes/s
 
 Using metadata block as reference block, SBX version 17, located at byte 0 (0x0)
 
 Using burst error resistance level 0 for the container
 
 SBX block repairing progress
-Replaced invalid metadata block at 512 (0x200) with reference block                                 
+Replaced invalid metadata block at 512 (0x200) with reference block
 
-Repair failed     for block set [1..=12], failed   block no. : 1 at byte 1536 (0x600)               
+Repair failed     for block set [1..=12], failed   block no. : 1 at byte 1536 (0x600)
 2 at byte 2048 (0x800)
 3 at byte 2560 (0xA00)
-Repair successful for block set [421..=432], repaired block no. : 428 at byte 220160 (0x35C00)      
-Repair successful for block set [985..=996], repaired block no. : 990 at byte 507904 (0x7C000)      
-Repair successful for block set [1213..=1224], repaired block no. : 1220 at byte 625664 (0x98C00)   
-Repair successful for block set [1861..=1872], repaired block no. : 1864 at byte 955392 (0xE9400)   
+Repair successful for block set [421..=432], repaired block no. : 428 at byte 220160 (0x35C00)
+Repair successful for block set [985..=996], repaired block no. : 990 at byte 507904 (0x7C000)
+Repair successful for block set [1213..=1224], repaired block no. : 1220 at byte 625664 (0x98C00)
+Repair successful for block set [1861..=1872], repaired block no. : 1864 at byte 955392 (0xE9400)
 
-Time elapsed : 00:00:00  Average rate :     25K blocks/s                                            
+Time elapsed : 00:00:00  Average rate :     25K blocks/s
 SBX version                              : 17
 Block size used in checking              : 512
 Number of blocks processed               : 2547
@@ -233,10 +233,10 @@ By default it stops after finding the first metadata block. You can supply the f
 
 Sample run
 ```
-[darren@darren_laptop tests]$ blkar show test.sbx 
+[darren@darren_laptop tests]$ blkar show test.sbx
 Press Ctrl-C to interrupt
 Metadata block scanning progress
-Found at byte          : 0 (0x0)                                                                      
+Found at byte          : 0 (0x0)
 
 File UID               : 4557A870EFE5
 File name              : test
@@ -248,7 +248,7 @@ File size              : 1048576
 File modification time : 2018-12-21 10:12:45 (UTC)  2018-12-21 21:12:45 (Local)
 SBX encoding time      : 2018-12-21 10:19:18 (UTC)  2018-12-21 21:19:18 (Local)
 Hash                   : SHA256 - 3b79b53919149d98e6f9325a143a6cb975d29d608930b348d8ca6814bd0e05d7
-Time elapsed : 00:00:00  Average rate :      2K bytes/s          
+Time elapsed : 00:00:00  Average rate :      2K bytes/s
 ```
 
 ## Rescue
@@ -256,9 +256,9 @@ Typical command run
 
 `blkar rescue DISK_IMAGE RESCUE_DIR LOGFILE`
 
-LOGFILE allows you to resume your progress similar.
+LOGFILE allows you to resume your progress similar to ddrescue.
 
-Rescue mode is similar to ddrescue in usage, but rsbx only scans linearly and does not have algorithms for extracting as much data as possible from a failing disk. If you have a failing drive, **DO NOT** use rsbx directly on the failing disk, use proper imaging software.
+Rescue mode is similar to ddrescue in usage, but blkar only scans linearly and does not have algorithms for extracting as much data as possible from a failing disk. If you have a failing drive, **DO NOT** use blkar directly on the failing disk, use a proper imaging software to create an image first, then use blkar on the image.
 
 Rescue mode extracts all versions of SBX blocks and store them as `RESCUE_DIR/UID` where the UID is the file uid of the SBX container.
 
@@ -267,7 +267,7 @@ Sample run
 [darren@darren_laptop tests]$ blkar rescue disk.img rescued_data rescue.log
 Press Ctrl-C to interrupt
 Data rescue progress
-Time elapsed : 00:00:00  Average rate :  13.55M bytes/s                                               
+Time elapsed : 00:00:00  Average rate :  13.55M bytes/s
 Number of bytes processed             : 1355264
 Number of blocks processed            : 2544
 Number of blocks processed (metadata) : 3
