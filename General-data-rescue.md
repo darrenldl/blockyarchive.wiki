@@ -1,5 +1,5 @@
 ## Purpose
-This page only gives you the general instruction and direction. If you are interested in examples of specific scenarios and potential solution, see the Data rescue scenarios page.
+This page only gives you the general instruction and direction. If you are interested in examples of specific scenarios and potential solutions, see the Data rescue scenarios page.
 
 ## Data retrieval
 ### If your drive is failing
