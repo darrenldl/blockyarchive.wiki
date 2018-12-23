@@ -60,7 +60,9 @@ Say we started with a disk with 3 partitions of sizes 500GiB, 100GiB, 400GiB, an
 
 We can utilise `--from` and `--to` flags to aid us
 ```
-blkar rescue /dev/sdb rescued_data --from $[500 * 1024 * 1024 * 1024] --to $[600 * 1024 * 1024 * 1024]
+blkar rescue /dev/sdb rescued_data \
+  --from $[500 * 1024 * 1024 * 1024] \
+  --to   $[600 * 1024 * 1024 * 1024]
 ```
 `--from` and `--to` round down the number to closest multiple of 128 for alignment unless `--force-misalign` is supplied, so don't worry too much if the numbers provided are a bit off.
 
