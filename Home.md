@@ -1,4 +1,4 @@
-Welcome to the Wiki of blockyarchive!
+Welcome to the wiki of blockyarchive!
 
 ## Index
 - Starting off
