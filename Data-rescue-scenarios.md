@@ -6,23 +6,32 @@ Data repair is discussed in details in another page.
 ## Do NOT use blkar on failing media directly
 If the media is failing, please use proper imaging software to create a clone image first, as described in [General data rescue](https://github.com/darrenldl/blockyarchive/wiki/General-data-rescue) page. Do **NOT** use blkar directly on failing media.
 
-## 1. SBX container stored on common disk file system, file system became corrupted
+## SBX container stored in file system, file system became corrupted
+Since the partition table is intact, we can still rely on the partition names.
 
-## 2. SBX container written into disk directly using tools like dd
+Assuming the corrupted file system occupies the partition /dev/sdb2, then we can use the following command for SBX blocks retrieval
+```
+blkar rescue /dev/sdb2 rescued_data/
+```
+The retrieved SBX blocks are stored in the `rescued_data` directory.
 
-## 3. SBX container on disk image but off by 7 bytes (not aligned at sector sized blocks)
+## SBX container stored in file system, partition table became corrupted or wiped
 
-## 4. SBX container on CD/DVD/Blu-rays (UDF file system)
+## SBX container written into disk directly using tools like dd
+
+## SBX container on disk image but off by 7 bytes (not aligned at sector sized blocks)
+
+## SBX container on CD/DVD/Blu-rays (UDF file system)
 TODO
 
-## 5. SBX container is certain to be in some range of the image, want to avoid scanning the entire disk
+## SBX container is certain to be in some range of the image, want to avoid scanning the entire disk
 
-## 6. Interrupting rescue operation
+## Interrupting rescue operation
 
-## 7. Only want to check if image has SBX containers by scanning for just one metadata block
+## Only want to check if image has SBX containers by scanning for just one metadata block
 
-## 8. Only want to rescue SBX container of certain uid
+## Only want to rescue SBX container of certain uid
 
-## 9. Only want to rescue all metadata blocks just to survey the containers that are stored
+## Only want to rescue all metadata blocks just to survey the containers that are stored
 
-## 10. Only want to index all SBX containers by scanning all metadata blocks and output in JSON format
+## Only want to index all SBX containers by scanning all metadata blocks and output in JSON format
