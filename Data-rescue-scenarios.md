@@ -19,8 +19,10 @@ TODO
 
 ## 6. Interrupting rescue operation
 
-## 7. Only want to check if image has SBX containers by scanning for metadata blocks
+## 7. Only want to check if image has SBX containers by scanning for just one metadata block
 
 ## 8. Only want to rescue SBX container of certain uid
 
 ## 9. Only want to rescue all metadata blocks just to survey the containers that are stored
+
+## 10. Only want to index all SBX containers by scanning all metadata blocks and output in JSON format
