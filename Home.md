@@ -4,6 +4,8 @@ Welcome to the Wiki of blockyarchive!
 - Starting off
   - [Getting started](https://github.com/darrenldl/blockyarchive/wiki/Getting-started)
   - [Basic usage](https://github.com/darrenldl/blockyarchive/wiki/Basic-usage)
+- Data archive/backup
+  - [Extremely resilient archive](https://github.com/darrenldl/blockyarchive/wiki/Extremely-resilient-archive)
 - Data rescue
   - [General data rescue](https://github.com/darrenldl/blockyarchive/wiki/General-data-rescue)
   - [Data rescue scenarios](https://github.com/darrenldl/blockyarchive/wiki/Data-rescue-scenarios)
