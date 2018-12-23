@@ -1,3 +1,6 @@
+## Purpose
+This page only gives you the general instruction and direction. If you are interested in examples of specific scenarios and potential solution, see the Data rescue scenarios page.
+
 ## Data retrieval
 ### If your drive is failing
 Do **NOT** use blkar directly to try to read data from a failing drive.
