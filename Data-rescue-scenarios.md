@@ -3,21 +3,46 @@ This page discusses scenarios related to retrieval of SBX blocks (i.e. the block
 
 Data repair is discussed in details in another page.
 
-## Do NOT use blkar on failing media directly
-If the media is failing, please use proper imaging software to create a clone image first, as described in [General data rescue](https://github.com/darrenldl/blockyarchive/wiki/General-data-rescue) page. Do **NOT** use blkar directly on failing media.
+## DO NOT use blkar on failing media directly
+If the media is failing, please use proper imaging software to create a clone image first, as described in [General data rescue](https://github.com/darrenldl/blockyarchive/wiki/General-data-rescue) page. **DO NOT** use blkar directly on failing media.
 
-## SBX container stored in file system, file system became corrupted
+## SBX container stored in supported file system, file system became corrupted
 Since the partition table is intact, we can still rely on the partition names.
 
-Assuming the corrupted file system occupies the partition /dev/sdb2, then we can use the following command for SBX blocks retrieval
+Assuming the corrupted file system occupies the partition `/dev/sdb2`, then we can use the following command for SBX blocks retrieval
 ```
-blkar rescue /dev/sdb2 rescued_data/
+blkar rescue /dev/sdb2 rescued_data
 ```
 The retrieved SBX blocks are stored in the `rescued_data` directory.
 
-## SBX container stored in file system, partition table became corrupted or wiped
+## SBX container stored in supported file system, partition table became corrupted or wiped
+Similar to the above case, except we supply the disk directly for blkar to scan.
+
+Assuming the disk is `/dev/sdb`, then we can execute
+```
+blkar rescue /dev/sdb rescued_data
+```
 
 ## SBX container written into disk directly using tools like dd
+Nothing prevents you from writing the SBX container directly into the medium, using command like
+```
+dd if=test.sbx of=/dev/sdb
+```
+
+As long as it's aligned (container starts at multiple of 128), then we can just rescue directly
+```
+blkar rescue /dev/sdb rescued_data
+```
+
+If it's not aligned, e.g. you used some command like
+```
+dd if=test.sbx of/dev/sdb seek=123 # off by 123 bytes
+```
+
+you can still use blkar to retrieve the SBX blocks by using both `--from` and `--force-misalign` flags
+```
+blkar rescue /dev/sdb rescued_data --from 123 --force-misalign 
+```
 
 ## SBX container on disk image but off by 7 bytes (not aligned at sector sized blocks)
 
