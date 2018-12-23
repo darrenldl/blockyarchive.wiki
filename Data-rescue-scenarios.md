@@ -45,11 +45,24 @@ blkar rescue /dev/sdb rescued_data --from 123 --force-misalign
 ```
 
 ## SBX container on disk image but off by 7 bytes (not aligned at sector sized blocks)
+Say one appended disk image to a non-empty file accidentally, but stripping the first few bytes is too expensive to do as you need to create a new file essentially, so obviously it would be best if blkar can tackle misalignment issues.
+
+Similar to the above scenario's misaligned case, we can use the following command
+```
+blkar rescue /dev/sdb rescued_data --from 7 --force-misalign
+```
 
 ## SBX container on CD/DVD/Blu-rays (UDF file system)
 TODO
 
 ## SBX container is certain to be in some range of the image, want to avoid scanning the entire disk
+Say we started with a disk with 3 partitions of sizes 500GiB, 100GiB, 400GiB, and 500GiB unused space, and we are certain we only stored the SBX containers of interest in the second partition (100GiB). Unfortunately the partition table became corrupted, and we cannot point blkar to the partition directly. However, scanning the entire disk is a major waste of time, since only 100GiB of it may actually contain the SBX containers.
+
+We can utilise `--from` and `--to` flags to aid us
+```
+blkar rescue /dev/sdb rescued_data --from $[500 * 1024 * 1024 * 1024] --to $[600 * 1024 * 1024 * 1024]
+```
+`--from` and `--to` round down the number to closest multiple of 128 for alignment unless `--force-misalign` is supplied, so don't worry too much if the numbers provided are a bit off.
 
 ## Interrupting rescue operation
 
