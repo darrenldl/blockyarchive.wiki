@@ -82,9 +82,30 @@ If `rescue.log` already exists, then blkar will try to parse it and skip to the 
 blkar updates the log file roughly once every second.
 
 ## Only want to check if image has SBX containers by scanning for just one metadata block
+blkar show mode can scan file and block devices, so you can point blkar to the disk you want to scan, similar to rescue mode.
+```
+blkar show /dev/sdb
+```
+blkar show mode also provides `--from`, `--to`, and `--force-misalign` options which behave exactly same as the ones in rescue mode.
 
 ## Only want to rescue SBX container of certain uid
+blkar rescue mode provides `--only-pick-uid` option which you can use pick the uid of the container blocks to look for.
+
+This is useful when you know the uid of the container of interest, and the medium has a bunch of other containers you don't care.
+
+Say you know the uid is DEADBEEF0001, then you can use command like
+```
+blkar rescue /dev/sdb rescued_data --only-pick-uid DEADBEEF0001
+```
 
 ## Only want to rescue all metadata blocks just to survey the containers that are stored
+blkar rescue mode provides `--only-pick-block` option which you can use pick the type of the container blocks to look for. The type can be `any`, `meta`, or `data`.
 
-## Only want to index all SBX containers by scanning all metadata blocks and output in JSON format
+So to pick only the metadata blocks to rescue, we can use the following command
+```
+blkar rescue /dev/sdb rescued_data --only-pick-block meta
+```
+
+## Only want to index all SBX containers by scanning all metadata blocks
+
+## Only want to index all SBX containers by scanning all metadata blocks, but in JSON
