@@ -71,8 +71,10 @@ blkar handles Ctrl-C gracefully in all modes, including rescue mode. In particul
 
 You can specify the log file to use as the third parameter, like
 ```
-blkar rescue /dev/sdb rescued_data rescue.log # there is no naming restriction on the log file
+blkar rescue /dev/sdb rescued_data rescue.log
 ```
+Note that there is no naming restriction on the log file, so feel free to call it whatever you want.
+
 If `rescue.log` does not already exist, then blkar will create it and start logging progress into it.
 
 If `rescue.log` already exists, then blkar will try to parse it and skip to the position recorded in the log file.
