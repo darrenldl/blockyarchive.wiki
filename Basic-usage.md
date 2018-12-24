@@ -10,6 +10,9 @@ The specification is reviewed and updated on a best effort basis periodically. T
 ## General behaviour
 All behaviours of blkar are designed to be as reasonable as possible, and all modes support graceful handling of Ctrl-C.
 
+## Common features
+All modes support JSON output mode. You can invoke this by supplying the `--json` flag.
+
 ## Encode
 Encode command with most options used
 
