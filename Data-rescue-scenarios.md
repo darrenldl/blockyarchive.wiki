@@ -67,6 +67,17 @@ blkar rescue /dev/sdb rescued_data \
 `--from` and `--to` round down the number to closest multiple of 128 for alignment unless `--force-misalign` is supplied, so don't worry too much if the numbers provided are a bit off.
 
 ## Interrupting rescue operation
+blkar handles Ctrl-C gracefully in all modes, including rescue mode. In particular, rescue mode can resume from interruption if you specified a log file to use in the runs (similar to ddrescue).
+
+You can specify the log file to use as the third parameter, like
+```
+blkar rescue /dev/sdb rescued_data rescue.log # there is no naming restriction on the log file
+```
+If `rescue.log` does not already exist, then blkar will create it and start logging progress into it.
+
+If `rescue.log` already exists, then blkar will try to parse it and skip to the position recorded in the log file.
+
+blkar updates the log file roughly once every second.
 
 ## Only want to check if image has SBX containers by scanning for just one metadata block
 
