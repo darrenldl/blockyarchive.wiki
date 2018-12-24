@@ -82,7 +82,7 @@ If `rescue.log` already exists, then blkar will try to parse it and skip to the 
 blkar updates the log file roughly once every second.
 
 ## Only want to check if image has SBX containers by scanning for just one metadata block
-blkar show mode can scan file and block devices, so you can point blkar to the disk you want to scan, similar to rescue mode.
+blkar show mode can scan file and block devices, so you can point blkar to the disk you want to scan, similar to rescue mode. By default, show mode stops after finding one metadata block.
 ```
 blkar show /dev/sdb
 ```
@@ -107,5 +107,16 @@ blkar rescue /dev/sdb rescued_data --only-pick-block meta
 ```
 
 ## Only want to index all SBX containers by scanning all metadata blocks
+blkar show mode can be configured to show all metadata blocks instead of stopping after one by supplying `--show-all` flag.
+
+```
+blkar show /dev/sdb --show-all > show.log
+```
 
 ## Only want to index all SBX containers by scanning all metadata blocks, but in JSON
+All modes in blkar support JSON output mode, including show mode.
+
+So we can just add the flag to the command used above
+```
+blkar show /dev/sdb --show-all --json > show.json
+```
