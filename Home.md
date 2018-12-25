@@ -4,11 +4,14 @@ Welcome to the wiki of blockyarchive!
 - Starting off
   - [Getting started](https://github.com/darrenldl/blockyarchive/wiki/Getting-started)
   - [Basic usage](https://github.com/darrenldl/blockyarchive/wiki/Basic-usage)
-- Data archive/backup
+- Data archive
+  - [General data archive](https://github.com/darrenldl/blockyarchive/wiki/General-data-archive)
   - [Extremely resilient archive](https://github.com/darrenldl/blockyarchive/wiki/Extremely-resilient-archive)
 - Data rescue
   - [General data rescue](https://github.com/darrenldl/blockyarchive/wiki/General-data-rescue)
   - [Data rescue scenarios](https://github.com/darrenldl/blockyarchive/wiki/Data-rescue-scenarios)
+- Data repair
+  - [Data repair scenarios](https://github.com/darrenldl/blockyarchive/wiki/Data-repair-scenarios)
 - [FAQ](https://github.com/darrenldl/blockyarchive/wiki/FAQ)
 - [Screencasts](https://github.com/darrenldl/blockyarchive/wiki/Screencasts)
 
