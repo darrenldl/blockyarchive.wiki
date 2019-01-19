@@ -4,8 +4,9 @@ Welcome to the wiki of blockyarchive!
 - Starting off
   - [Getting started](https://github.com/darrenldl/blockyarchive/wiki/Getting-started)
   - [Basic usage](https://github.com/darrenldl/blockyarchive/wiki/Basic-usage)
-- Data archive
-  - [General data archive](https://github.com/darrenldl/blockyarchive/wiki/General-data-archive)
+- Data encoding (archiving)
+  - Encoding a file
+  - Encoding using stdin as input
   - [Extremely resilient archive](https://github.com/darrenldl/blockyarchive/wiki/Extremely-resilient-archive)
 - Data rescue
   - [General data rescue](https://github.com/darrenldl/blockyarchive/wiki/General-data-rescue)
