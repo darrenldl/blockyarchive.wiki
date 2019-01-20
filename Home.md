@@ -8,6 +8,8 @@ Welcome to the wiki of blockyarchive!
   - [How to pick encoding parameters](https://github.com/darrenldl/blockyarchive/wiki/How-to-pick-encoding-parameters)
   - [Data encoding scenarios](https://github.com/darrenldl/blockyarchive/wiki/Data-encoding-scenarios)
   - [Extremely resilient archive](https://github.com/darrenldl/blockyarchive/wiki/Extremely-resilient-archive)
+- Viewing metadata of container
+  - Basics
 - Decoding container
   - Basics
 - Checking container
