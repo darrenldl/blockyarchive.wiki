@@ -3,14 +3,21 @@ Welcome to the wiki of blockyarchive!
 ## Index
 - Starting off
   - [Getting started](https://github.com/darrenldl/blockyarchive/wiki/Getting-started)
-  - [Basic usage](https://github.com/darrenldl/blockyarchive/wiki/Basic-usage)
-- Data encoding (archiving)
+- Encoding data (archiving)
+  - Basics
+  - [How to pick encoding parameters](https://github.com/darrenldl/blockyarchive/wiki/How-to-pick-encoding-parameters)
   - [Data encoding scenarios](https://github.com/darrenldl/blockyarchive/wiki/Data-encoding-scenarios)
   - [Extremely resilient archive](https://github.com/darrenldl/blockyarchive/wiki/Extremely-resilient-archive)
+- Decoding container
+  - Basics
+- Checking container
+  - Basic usage
 - Data rescue
+  - Basics
   - [General data rescue](https://github.com/darrenldl/blockyarchive/wiki/General-data-rescue)
   - [Data rescue scenarios](https://github.com/darrenldl/blockyarchive/wiki/Data-rescue-scenarios)
-- Data repair
+- Repairing container
+  - Basics
   - [Data repair scenarios](https://github.com/darrenldl/blockyarchive/wiki/Data-repair-scenarios)
 - [FAQ](https://github.com/darrenldl/blockyarchive/wiki/FAQ)
 - [Screencasts](https://github.com/darrenldl/blockyarchive/wiki/Screencasts)
