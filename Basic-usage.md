@@ -31,7 +31,7 @@ blkar attempts to do smart output file name computation, the full decision tree 
     - OUT is used directly
 
 #### Error correction configuration
-In error correction enabled versions(17, 18, 19), $DATA SBX data blocks are followed by $PARITY SBX parity blocks, this forms a single block set. For every block set, you can lose up to $PARITY blocks. Metadata blocks are also duplicated $PARITY times as well.
+In error correction enabled versions (17, 18, 19), $DATA SBX data blocks are followed by $PARITY SBX parity blocks, this forms a single block set. For every block set, you can lose up to $PARITY blocks. Metadata blocks are also duplicated $PARITY times as well.
 
 Invoke blkar calc mode(see below) for a more thorough explanation of a certain configuration, or see [here](https://github.com/darrenldl/blockyarchive/blob/master/SBX_FORMAT.md#for-versions--170x11-180x12-190x13) for more details on the container format.
 
@@ -78,7 +78,7 @@ Typical invocation
 
 #### Output file path determination
 - if OUT is not provided
-  - the file name stored(if present) in the SBX container is used
+  - the file name stored (if present) in the SBX container is used
 - else
   - if OUT is a directory
     - final output path will be OUT/STORED_NAME
