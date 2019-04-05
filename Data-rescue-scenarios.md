@@ -2,7 +2,7 @@
 
 This page discusses scenarios related to retrieval of SBX blocks (i.e. the blocks of the SBX container). Not all scenarios are designed to be realistic, they are designed to illustrate various techniques for you to pick and apply for your specific scenario.
 
-Data repair is discussed in details in another page.
+Data rescue/repair is discussed in detail in another page.
 
 ## DO NOT use blkar on failing media directly
 
@@ -18,7 +18,7 @@ Assuming the corrupted file system occupies the partition `/dev/sdb2`, then we c
 blkar rescue /dev/sdb2 rescued_data
 ```
 
-The retrieved SBX blocks are stored in the `rescued_data` directory.
+The retrieved SBX blocks are stored in the `rescued_data` directory
 
 ## SBX container stored in supported file system, partition table became corrupted or wiped
 
@@ -58,7 +58,7 @@ blkar rescue /dev/sdb rescued_data --from 123 --force-misalign
 
 ## SBX container on disk image but off by 7 bytes (not aligned at sector sized blocks)
 
-Say one appended disk image to a non-empty file accidentally, but stripping the first few bytes is too expensive to do as you need to create a new file essentially, so obviously it would be best if blkar can tackle misalignment issues.
+Say one appended disk image to a non-empty file accidentally, but stripping the first few bytes is too expensive to do as you need to create a new file essentially, so obviously it would be best if blkar can tackle misalignment issues
 
 Similar to the above scenario's misaligned case, we can use the following command
 
@@ -94,13 +94,13 @@ You can specify the log file to use as the third parameter, like
 blkar rescue /dev/sdb rescued_data rescue.log
 ```
 
-Note that there is no naming restriction on the log file, so feel free to call it whatever you want.
+Note that there is no naming restriction on the log file, so feel free to call it whatever you want
 
-If `rescue.log` does not already exist, then blkar will create it and start logging progress into it.
+If `rescue.log` does not already exist, then blkar will create it and start logging progress into it
 
-If `rescue.log` already exists, then blkar will try to parse it and skip to the position recorded in the log file.
+If `rescue.log` already exists, then blkar will try to parse it and skip to the position recorded in the log file
 
-blkar updates the log file roughly once every second.
+blkar updates the log file roughly once every second
 
 ## Only want to check if image has SBX containers by scanning for just one metadata block
 
@@ -110,13 +110,13 @@ blkar show mode can scan file and block devices, so you can point blkar to the d
 blkar show /dev/sdb
 ```
 
-blkar show mode also provides `--from`, `--to`, and `--force-misalign` options which behave exactly same as the ones in rescue mode.
+blkar show mode also provides `--from`, `--to`, and `--force-misalign` options which behave exactly same as the ones in rescue mode
 
 ## Only want to rescue SBX container of certain uid
 
-blkar rescue mode provides `--only-pick-uid` option which you can use pick the uid of the container blocks to look for.
+blkar rescue mode provides `--only-pick-uid` option which you can use pick the uid of the container blocks to look for
 
-This is useful when you know the uid of the container of interest, and the medium has a bunch of other containers you don't care.
+This is useful when you know the uid of the container of interest, and the medium has a bunch of other containers you don't care
 
 Say you know the uid is DEADBEEF0001, then you can use command like
 
@@ -136,7 +136,7 @@ blkar rescue /dev/sdb rescued_data --only-pick-block meta
 
 ## Only want to index all SBX containers by scanning all metadata blocks
 
-blkar show mode can be configured to show all metadata blocks instead of stopping after one by supplying `--show-all` flag.
+blkar show mode can be configured to show all metadata blocks instead of stopping after one by supplying `--show-all` flag
 
 ```
 blkar show /dev/sdb --show-all > show.log
@@ -144,7 +144,7 @@ blkar show /dev/sdb --show-all > show.log
 
 ## Only want to index all SBX containers by scanning all metadata blocks, but in JSON
 
-All modes in blkar support JSON output mode, including show mode.
+All modes in blkar support JSON output mode, including show mode
 
 So we can just add the flag to the command used above
 
