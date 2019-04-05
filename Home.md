@@ -5,10 +5,9 @@ Welcome to the wiki of blockyarchive!
 - [Getting started](https://github.com/darrenldl/blockyarchive/wiki/Getting-started)
 - Encoding/archiving data
   - [Encode mode basics](Encode-mode-basics)
-  - [How to pick encoding parameters](How-to-pick-encoding-parameters)
   - [Data encoding scenarios](Data-encoding-scenarios)
   - [Extremely resilient archive](Extremely-resilient-archive)
-- Picking parameters
+- Picking suitable parameters
   - [Calc mode basics](Calc-mode-basics)
 - Viewing metadata of container
   - [Show mode basics](Show-mode-basics)
