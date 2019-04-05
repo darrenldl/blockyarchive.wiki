@@ -5,23 +5,23 @@ Welcome to the wiki of blockyarchive!
 - Starting off
   - [Getting started](https://github.com/darrenldl/blockyarchive/wiki/Getting-started)
 - Encoding data (archiving)
-  - Basics
-  - [How to pick encoding parameters](https://github.com/darrenldl/blockyarchive/wiki/How-to-pick-encoding-parameters)
-  - [Data encoding scenarios](https://github.com/darrenldl/blockyarchive/wiki/Data-encoding-scenarios)
-  - [Extremely resilient archive](https://github.com/darrenldl/blockyarchive/wiki/Extremely-resilient-archive)
+  - [Encode mode basics](Encode-mode-basics)
+  - [How to pick encoding parameters](How-to-pick-encoding-parameters)
+  - [Data encoding scenarios](Data-encoding-scenarios)
+  - [Extremely resilient archive](Extremely-resilient-archive)
 - Viewing metadata of container
-  - Basics
+  - [Show mode basics](Show-mode-basics)
 - Decoding container
-  - Basics
+  - [Decode mode basics](Decode-mode-basics)
 - Checking container
-  - Basic usage
+  - [Check mode basics](Check-mode-basics)
 - Data rescue
-  - Basics
-  - [General data rescue](https://github.com/darrenldl/blockyarchive/wiki/General-data-rescue)
-  - [Data rescue scenarios](https://github.com/darrenldl/blockyarchive/wiki/Data-rescue-scenarios)
+  - [Rescue mode basics](Rescue-mode-basics)
+  - [General data rescue](General-data-rescue)
+  - [Data rescue scenarios](Data-rescue-scenarios)
 - Repairing container
-  - Basics
-  - [Data repair scenarios](https://github.com/darrenldl/blockyarchive/wiki/Data-repair-scenarios)
+  - [Repair mode basics](Repair-mode-basics)
+  - [Data repair scenarios](Data-repair-scenarios)
 - [FAQ](https://github.com/darrenldl/blockyarchive/wiki/FAQ)
 - [Screencasts](https://github.com/darrenldl/blockyarchive/wiki/Screencasts)
 
