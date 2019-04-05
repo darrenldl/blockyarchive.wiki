@@ -50,6 +50,6 @@ The check and repair modes are the most useful modes for maintenance of the cont
 
 If you have any experience with data recovery using Linux, chances are you have used `ddrescue` before to image failing disks before. Rescue mode in blkar is similar in usage, but specialised to rescue SBX blocks only.
 
-Note that you should still use `ddrescue` first for a failing drive instead of blkar, see [General data rescue](General-data-rescue.md) for important steps on how to rescue your SBX containers from failing devices
+Note that you should still use `ddrescue` first for a failing drive instead of blkar, see [General data rescue](General-data-rescue) for important steps on how to rescue your SBX containers from failing devices
 
-The [Rescue mode basics](Rescue-mode-basics.md) page contains more info on rescue mode
+The [Rescue mode basics](Rescue-mode-basics) page contains more info on rescue mode
