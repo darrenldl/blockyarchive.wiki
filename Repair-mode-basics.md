@@ -1,26 +1,28 @@
 ## Repair
+
 Typical command invocation
 
 `blkar repair CONTAINER`
 
-The command will display a warning message about risk of repair mode, as the mode modifies the container in-place. This may damage the container further and prohibit further analysis and repairs. It is best to make a backup copy of the container before trying to repair.
+The command will display a warning message about risk of repair mode, as the mode modifies the container in-place. **This may damage the container further and prohibit further analysis and repairs. It is best to make a backup copy of the container before trying to repair.**
 
-If you only want to see if repairs would be successful, you can supply the `--dry-run` flag, then all repairs will only be done in memory, and the container is not modified.
+If you only want to see if repairs would be successful, you can supply the `--dry-run` flag, then all repairs will only be done in memory, and the container is not modified
 
-You may find the verbose flag especially useful in this mode, as it will display all the repairs, and whether the repairs were successful or not.
+You may find the verbose flag especially useful in this mode, as it will display all the repairs, and whether the repairs were successful or not
 
 Sample run
+
 ```
-[darren@darren_laptop tests]$ blkar repair test.sbx -v
+$ blkar repair test.sbx -v
 Warning :
 
-    Repair mode modifies the SBX container in-place.
+    Repair mode modifies the SBX container in-place
 
     This may cause further damage to the container and prohibit further
-    data recovery if incorrect automatic repairs are made.
+    data recovery if incorrect automatic repairs are made
 
     It is advisable to make a copy of the container and work on the copy
-    rather than repairing the original container directly.
+    rather than repairing the original container directly
 
 Do you wish to continue? [y/N] y
 Press Ctrl-C to interrupt
@@ -55,3 +57,5 @@ Number of blocks failed to repair (data) : 3
 Time elapsed                             : 00:00:00
 Some repairs failed
 ```
+
+`..=` denotes inclusive range, it is borrowed from Rust's syntax
