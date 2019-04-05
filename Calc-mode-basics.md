@@ -1,5 +1,3 @@
-## Calc
-
 Calc command with most options used
 
 `blkar calc FILE_SIZE --sbx-version VERSION --rs-data DATA --rs-parity PARITY --burst BURST`

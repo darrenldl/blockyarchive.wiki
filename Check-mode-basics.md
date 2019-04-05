@@ -1,4 +1,3 @@
-## Check
 Typical command invocation
 
 `blkar check CONTAINER`
@@ -6,6 +5,7 @@ Typical command invocation
 You may find the verbose flag especially useful in this mode, as it will display the exact locations of the blocks that failed the check.
 
 Sample run with verbose flag
+
 ```
 [darren@darren_laptop tests]$ blkar check test.sbx -v
 Press Ctrl-C to interrupt
