@@ -4,9 +4,9 @@ Since blkar is designed to be very self-contained for user to carry around easil
 
 You should be able to find most of the usage info mentioned in this document in the help messages as well
 
-If you need to do more than info lookup, and need to know the exact behaviour of rsbx in different scenarios, consult the [blkar specification](https://github.com/darrenldl/blockyarchive/blob/master/BLKAR_SPECS.md)
+If you need to do more than info lookup, and need to know the exact behaviour of blkar in different scenarios, consult the [blkar specification](https://github.com/darrenldl/blockyarchive/blob/master/BLKAR_SPECS.md)
 
-The specification is reviewed and updated on a best effort basis as development as features and changes were added. This means the specs is normally very accurate as blkar's code base does not (and should not) change much. If you need to rely on the specs for critical purposes, however, feel free to open an issue or send me an email to request a specs review or ask more specific questions
+The specification is reviewed and updated on a best effort basis as features and changes were added. This means the specs is normally very accurate as blkar's code base does not (and should not) change much. If you need to rely on the specs for critical purposes, however, feel free to open an issue or send me an email to request a specs review or ask more specific questions.
 
 ## General behaviour
 
@@ -18,9 +18,9 @@ All modes support JSON output mode. You can invoke this by supplying the `--json
 
 ## Creating SBX container
 
-First step is to encode your file. `blkar encode foo` will encode the file `foo` and produce `foo.sbx`. Since 4.0.0, blkar defaults to using SBX version 17, which uses block size of 512 bytes, has a data to parity block ratio of 10:2 (20% redundancy in other words), and burst error resistance level of 20.
+First step is to encode your file. `blkar encode foo` will encode the file `foo` and produce `foo.sbx`. Since 4.0.0, blkar defaults to using SBX version 17, which uses block size of 512 bytes, has a data to parity block ratio of 10:2 (20% redundancy in other words), and burst error resistance level of 10.
 
-The default SBX version is usually okay, allowing you to rescue and repair data in most scearios
+The default SBX version is usually okay, allowing you to rescue and repair data in most scearios. However, the default may introduce significant overhead if your file is very small. If you want to encode a large quantity of small files, consider bundling them together first using things like tar, or specify custom options.
 
 `blkar encode --help` gives you a table of the features provided by the different versions
 
