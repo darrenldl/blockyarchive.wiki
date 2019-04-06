@@ -7,7 +7,7 @@ You may find the verbose flag especially useful in this mode, as it will display
 Sample run with verbose flag
 
 ```
-[darren@darren_laptop tests]$ blkar check test.sbx -v
+$ blkar check test.sbx -v
 Press Ctrl-C to interrupt
 Reference block scanning progress
 Time elapsed : 00:00:00  Average rate :      2K bytes/s
