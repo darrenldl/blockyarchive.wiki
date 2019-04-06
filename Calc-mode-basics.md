@@ -28,23 +28,23 @@ Error correction info
 Error correction parameters interpretation
 ========================================
     The container can tolerate 2 burst SBX block corruptions in
-    each super block set (20 interleaved block sets).
+    each super block set (20 interleaved block sets)
 
-    A block set consists of 12 blocks (6144 bytes).
+    A block set consists of 12 blocks (6144 bytes)
 
-    A super block set consists of 240 blocks (122880 bytes).
+    A super block set consists of 240 blocks (122880 bytes)
 
-    Each burst error may be up to 20 blocks (10240 bytes) in size.
+    Each burst error may be up to 20 blocks (10240 bytes) in size
 
     In total, 2 sets of 20 consecutive blocks (10240 bytes) may be
-    corrupted in each super block set.
+    corrupted in each super block set
 
     The sets of corrupted blocks may be connected as well, so the
     largest single burst error that can be tolerated in each super
-    block set is 40 blocks(20480 bytes) in size.
+    block set is 40 blocks(20480 bytes) in size
 
     Note that the actual tolerance depends on the behaviour of
-    the file system.
+    the file system
 
 File and container size
 ========================================
