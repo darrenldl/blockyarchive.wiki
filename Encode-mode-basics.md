@@ -39,7 +39,7 @@ Table of features of the different features. The table can also be seen by invok
 | 18 (0x12)           | 128 bytes      | enabled      | supported              |
 | 19 (0x13)           | 4096 bytes     | enabled      | supported              |
 
-Details of default option : sbx-version=17, rs-data=10, rs-parity=2, burst=20
+Details of default option : sbx-version=17, rs-data=10, rs-parity=2, burst=10
 
 List of hash algorithms supported : `sha1`, `sha256(default)`, `sha512`, `blake2b-512`
 
