@@ -1,9 +1,11 @@
 ## Decode
+
 Typical invocation
 
 `blkar decode CONTAINER OUT`
 
 #### Output file path determination
+
 - if OUT is not provided
   - the file name stored (if present) in the SBX container is used
 - else
@@ -12,4 +14,4 @@ Typical invocation
   - else
     - OUT is used directly
 
-Data is not repaired in this mode, you will need to invoke repair mode (see below) in order to repair should the decoding fail.
+Data is not repaired in this mode, you will need to invoke repair mode in order to repair should the decoding fail
