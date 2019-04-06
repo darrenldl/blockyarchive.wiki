@@ -1,4 +1,5 @@
 ## Show
+
 Typical command invocation
 
 `blkar show CONTAINER`
@@ -8,8 +9,9 @@ This handles all 6 versions of SBX blocks.
 By default it stops after finding the first metadata block. You can supply the flag `--show-all` to make it go through the entire file.
 
 Sample run
+
 ```
-[darren@darren_laptop tests]$ blkar show test.sbx
+$ blkar show test.sbx
 Press Ctrl-C to interrupt
 Metadata block scanning progress
 Found at byte          : 0 (0x0)
