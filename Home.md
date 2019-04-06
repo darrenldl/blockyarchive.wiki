@@ -13,6 +13,7 @@ Welcome to the wiki of blockyarchive!
   - [Show mode basics](Show-mode-basics)
 - Decoding container
   - [Decode mode basics](Decode-mode-basics)
+  - [Data decoding scenarios](Data-decoding-scenarios)
 - Checking container
   - [Check mode basics](Check-mode-basics)
 - Data rescue
@@ -23,7 +24,7 @@ Welcome to the wiki of blockyarchive!
   - [Repair mode basics](Repair-mode-basics)
   - [Data repair scenarios](Data-repair-scenarios)
 - [FAQ](https://github.com/darrenldl/blockyarchive/wiki/FAQ)
-- [Screencasts](https://github.com/darrenldl/blockyarchive/wiki/Screencasts)
+- [Screencasts](https://github.com/darrenldl/blockyarchive/wiki/Screencasts) (not up-to-date yet)
 
 ## Contributions
 
