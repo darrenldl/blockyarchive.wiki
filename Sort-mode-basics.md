@@ -18,7 +18,7 @@ Sort mode addtionally supports multi-pass output. By specifying `--multi-pass` o
 
 This functionality is inspired by [lzip](https://www.nongnu.org/lzip/)'s capability of merging damaged copies of archives to form a good one
 
-Sample run for merging
+**Sample run for merging**
 
 Say we have `foo0.sbx`, `foo1.sbx`, `foo2.sbx` which all have varying degrees of damage upon checking with check mode, and repair mode dry run tells you they cannot be repaired successfully. Now you want to merge all of the good blocks together and see if that fixes it or allows repair mode to do something at least. You can do the following
 
