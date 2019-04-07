@@ -22,6 +22,7 @@ Welcome to the wiki of blockyarchive!
   - [Data rescue scenarios](Data-rescue-scenarios)
 - Adjusting burst error resistance level, fixing ordering, merging multiple copies of container to get a good copy
   - [Sort mode basics](Sort-mode-basics)
+  - [Container sorting scenarios](Container-sorting-scenarios)
 - Repairing container
   - [Repair mode basics](Repair-mode-basics)
   - [Data repair scenarios](Data-repair-scenarios)
