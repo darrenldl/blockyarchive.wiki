@@ -14,7 +14,7 @@ Sort mode is mainly designed for
 
   - By default blkar guesses the original burst error resistance level and uses that for the output container, but you can specify a new one using `--burst` option
 
-Sort mode addtionally supports multi-pass output. By specifying `--multi-pass` or `--multi-pass-no-skip`, truncation on output container is disabled. This means the output container is not reset to zero size when writing, and blkar can make accumulate progress over multiple runs.
+Sort mode addtionally supports multi-pass output. By specifying `--multi-pass` or `--multi-pass-no-skip`, truncation on output container is disabled. This means the output container is not reset to zero size when writing, and blkar can accumulate progress over multiple runs.
 
 This functionality is inspired by [lzip](https://www.nongnu.org/lzip/)'s capability of merging damaged copies of archives to form a good one
 
