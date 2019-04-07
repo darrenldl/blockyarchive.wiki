@@ -1,5 +1,7 @@
 Welcome to the wiki of blockyarchive!
 
+A lot of information has been added recently, but still more areas to be filled in. If you can't find what you need here, feel free to send me a message on Gitter or open an issue and I'll add it to the wiki.
+
 ## Index
 
 - [Getting started](https://github.com/darrenldl/blockyarchive/wiki/Getting-started)
