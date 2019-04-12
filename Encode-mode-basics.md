@@ -28,22 +28,22 @@ $BURST indicates the burst error resistance level. It essentially means the cont
 
 #### Tables and lists
 
-Table of features of the different features. The table can also be seen by invoking `rsbx encode --help`.
+Table of features of the different features. The table can also be seen by invoking `blkar encode --help`.
 
-|                     | SBX block size | Reed-Solomon | Burst error resistance |
-| ------------------- | -------------- | ------------ | ---------------------- |
-| 1                   | 512 bytes      | not enabled  | not supported          |
-| 2                   | 128 bytes      | not enabled  | not supported          |
-| 3                   | 4096 bytes     | not enabled  | not supported          |
-| (default) 17 (0x11) | 512 bytes      | enabled      | supported              |
-| 18 (0x12)           | 128 bytes      | enabled      | supported              |
-| 19 (0x13)           | 4096 bytes     | enabled      | supported              |
+|                     | SBX block size | FEC enabled | Burst error resistance | File extension |
+| ------------------- | -------------- | ----------- | ---------------------- | -------------- |
+| 1                   | 512 bytes      | no          | not supported          | .sbx           |
+| 2                   | 128 bytes      | no          | not supported          | .sbx           |
+| 3                   | 4096 bytes     | no          | not supported          | .sbx           |
+| (default) 17 (0x11) | 512 bytes      | yes         | supported              | .ecsbx         |
+| 18 (0x12)           | 128 bytes      | yes         | supported              | .ecsbx         |
+| 19 (0x13)           | 4096 bytes     | yes         | supported              | .ecsbx         |
 
 Details of default option : sbx-version=17, rs-data=10, rs-parity=2, burst=10
 
-List of hash algorithms supported : `sha1`, `sha256(default)`, `sha512`, `blake2b-512`
+List of hash algorithms supported : `sha1`, `sha256(default)`, `sha512`, `blake2b-512`.
 
-The list can also be seen by invoking `blkar encode --help`
+The list can also be seen by invoking `blkar encode --help`.
 
 #### Basic data calculation
 
@@ -66,4 +66,4 @@ SBX container size           : 114688
 File modification time       : 2019-04-05 08:55:45 (UTC)  2019-04-05 19:55:45 (Local)
 ```
 
-The information is not very detailed by design, if you need more information, see [Calc mode basics](Calc-mode-basics)
+The information is not very detailed by design. If you need more information, see [Calc mode basics](Calc-mode-basics).

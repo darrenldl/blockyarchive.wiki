@@ -1,12 +1,12 @@
 ## Purpose
 
-This page discuss scenarios related to encoding of data. Not all scenarios are designed to be realistic, they are designed to illustrate various techniques for you to pick and apply for your specific scenario
+This page discuss scenarios related to encoding of data. Not all scenarios are designed to be realistic, they are designed to illustrate various techniques for you to pick and apply for your specific scenario.
 
 ## Encoding a single file with no forward error correction
 
-Sometimes the file itself already has forward error correction, or you just want a very quick encoding for temporary storage/transfer where you can tolerate slight losses, but sector level recoverability is still desirable
+Sometimes the file itself already has forward error correction, or you just want a very quick encoding for temporary storage/transfer where you can tolerate slight losses, but sector level recoverability is still desirable.
 
-Blkar by default uses forward error correction (FEC) during encoding, so you'll need to pick one of the SBX versions which does not have FEC enabled
+Blkar by default uses forward error correction (FEC) during encoding, so you'll need to pick one of the SBX versions which does not have FEC enabled.
 
 Suppose the file is called `something.png`, then we can do the following for example
 
@@ -18,7 +18,7 @@ This uses SBX version 1, the default hashing algorithm (SHA256), and outputs to 
 
 ## Encoding multiple files by encoding data from stdin
 
-blkar cannot archive multiple files together, so you'll need to use things like tar to bundle files together first
+blkar cannot archive multiple files together, so you'll need to use things like tar to bundle files together first.
 
 However, blkar encode mode supports receiving input from stdin since 2.1.0, so you can do this in one go easily
 
@@ -26,7 +26,7 @@ However, blkar encode mode supports receiving input from stdin since 2.1.0, so y
 tar cvf - something | blkar encode - container.sbx
 ```
 
-the `-` on blkar side asks blkar to take input from stdin instead of file
+the `-` on blkar side asks blkar to take input from stdin instead of file.
 
 ## Want to double check parameters and final container size
 
@@ -35,7 +35,7 @@ Sometimes you typed a bunch of stuff, and you're tired and it's 3am. You're very
 Just add `--info-only` to whatever options you've already added, and blkar will switch to displaying the recorded and some calculated information instead
 
 ```bash
-$ ./blkar encode something --sbx-version 17 --rs-data 20 --rs-parity 5 --burst 150 --info-only
+$ blkar encode something --sbx-version 17 --rs-data 20 --rs-parity 5 --burst 150 --info-only
 File name                    : something
 SBX container name           : something.sbx
 SBX container version        : 17
