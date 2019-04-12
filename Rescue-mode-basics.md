@@ -8,7 +8,7 @@ LOGFILE allows you to resume your progress similar to ddrescue.
 
 Rescue mode is similar to ddrescue in usage, but blkar only scans linearly and does not have algorithms for extracting as much data as possible from a failing disk. If you have a failing drive, **DO NOT** use blkar directly on the failing disk, use a proper imaging software to create an image first, then use blkar on the image.
 
-Rescue mode extracts all versions of SBX blocks and store them as `RESCUE_DIR/UID` where the UID is the file uid of the SBX container
+Rescue mode extracts all versions of SBX blocks and store them as `RESCUE_DIR/UID` where the UID is the file uid of the SBX container.
 
 Sample run
 

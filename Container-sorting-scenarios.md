@@ -4,4 +4,4 @@ This page discusses scenarios related to sorting SBX containers. Not all scenari
 
 ## You only want to check if the container blocks are in the correct order
 
-You can supply `--dry-run` flag to sort mode and it'll only report the statistics without writing to any files
+You can supply `--dry-run` flag to sort mode and it'll only report the statistics without writing to any files.
