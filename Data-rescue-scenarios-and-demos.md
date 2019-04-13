@@ -8,7 +8,22 @@ Data rescue/repair is discussed in detail in another page.
 
 If the media is failing, please use proper imaging software to create a clone image first, as described in [General data rescue](General-data-rescue) page. **DO NOT** use blkar directly on failing media.
 
+## Want to rescue SBX containers from disk image
+
+[Demo](https://asciinema.org/a/HE2t6jys3Vjw3ZgUeas4qLvDt)
+
+Suppose we have the disk image stored as `disk.img`, then we can simply do
+
+```
+mkdir rescued_data
+blkar rescue disk.img rescued_data rescue.log
+```
+
+where `rescued_data` stores the rescued containers, and `rescue.log` is the log file allowing blkar to resume progress from interruption.
+
 ## SBX container stored in supported file system, file system became corrupted
+
+Demo : See the demo for **Want to rescue SBX containers from disk image**.
 
 Since the partition table is intact, we can still rely on the partition names.
 
@@ -22,6 +37,8 @@ The retrieved SBX blocks are stored in the `rescued_data` directory
 
 ## SBX container stored in supported file system, partition table became corrupted or wiped
 
+Demo : See the demo for **Want to rescue SBX containers from disk image**.
+
 Similar to the above case, except we supply the disk directly for blkar to scan.
 
 Assuming the disk is `/dev/sdb`, then we can execute
@@ -31,6 +48,8 @@ blkar rescue /dev/sdb rescued_data
 ```
 
 ## SBX container written into disk directly using tools like dd
+
+Demo : See the demo for **Want to rescue SBX containers from disk image**.
 
 Nothing prevents you from writing the SBX container directly into the medium, using command like
 
@@ -44,10 +63,14 @@ As long as it's aligned (container starts at multiple of 128), then we can just 
 blkar rescue /dev/sdb rescued_data
 ```
 
-If it's not aligned, e.g. you used some command like
+## SBX container written into disk directly using tools like dd, but misaligned
+
+Demo : See demo for **SBX container on disk image but off by some bytes (not aligned at sector sized blocks)**.
+
+If the write is not aligned, e.g. you used some command like
 
 ```
-dd if=test.sbx of/dev/sdb seek=123 # off by 123 bytes
+dd if=test.sbx of/dev/sdb bs=1 seek=123 # off by 123 bytes
 ```
 
 you can still use blkar to retrieve the SBX blocks by using both `--from` and `--force-misalign` flags
@@ -56,28 +79,28 @@ you can still use blkar to retrieve the SBX blocks by using both `--from` and `-
 blkar rescue /dev/sdb rescued_data --from 123 --force-misalign
 ```
 
-## SBX container on disk image but off by 7 bytes (not aligned at sector sized blocks)
+## SBX container on disk image but off by some bytes (not aligned at sector sized blocks)
 
 Say one appended disk image to a non-empty file accidentally, but stripping the first few bytes is too expensive to do as you need to create a new file essentially, so obviously it would be best if blkar can tackle misalignment issues
 
-Similar to the above scenario's misaligned case, we can use the following command
+Similar to the above scenario's misaligned case, we can use the following command, assuming we're off by 123 bytes
 
 ```
-blkar rescue /dev/sdb rescued_data --from 7 --force-misalign
+blkar rescue disk.img rescued_data --from 123 --force-misalign
 ```
 
 ## SBX container on CD/DVD/Blu-rays (UDF file system)
 
-TODO
+TODO - not really sure how UDF file system works, if you are familiar with UDF and would like to help, please get in touch with me via gitter, email, issue, PR etc
 
-## SBX container is certain to be in some range of the image, want to avoid scanning the entire disk
+## SBX container is certain to be in some range of the image, want to avoid scanning the entire image
 
 Say we started with a disk with 3 partitions of sizes 500GiB, 100GiB, 400GiB, and 500GiB unused space, and we are certain we only stored the SBX containers of interest in the second partition (100GiB). Unfortunately the partition table became corrupted, and we cannot point blkar to the partition directly. However, scanning the entire disk is a major waste of time, since only 100GiB of it may actually contain the SBX containers.
 
 We can utilise `--from` and `--to` flags to aid us
 
 ```
-blkar rescue /dev/sdb rescued_data \
+blkar rescue disk.img rescued_data \
   --from $[500 * 1024 * 1024 * 1024] \
   --to   $[600 * 1024 * 1024 * 1024]
 ```
@@ -100,17 +123,7 @@ If `rescue.log` does not already exist, then blkar will create it and start logg
 
 If `rescue.log` already exists, then blkar will try to parse it and skip to the position recorded in the log file.
 
-blkar updates the log file roughly once every second
-
-## Only want to check if image has SBX containers by scanning for just one metadata block
-
-blkar show mode can scan file and block devices, so you can point blkar to the disk you want to scan, similar to rescue mode. By default, show mode stops after finding one metadata block.
-
-```
-blkar show /dev/sdb
-```
-
-blkar show mode also provides `--from`, `--to`, and `--force-misalign` options which behave exactly same as the ones in rescue mode
+blkar updates the log file roughly once every second.
 
 ## Only want to rescue SBX container of certain uid
 
@@ -121,7 +134,7 @@ This is useful when you know the uid of the container of interest, and the mediu
 Say you know the uid is DEADBEEF0001, then you can use command like
 
 ```
-blkar rescue /dev/sdb rescued_data --only-pick-uid DEADBEEF0001
+blkar rescue disk.img rescued_data --only-pick-uid DEADBEEF0001
 ```
 
 ## Only want to rescue all metadata blocks just to survey the containers that are stored
@@ -131,23 +144,5 @@ blkar rescue mode provides `--only-pick-block` option which you can use pick the
 So to pick only the metadata blocks to rescue, we can use the following command
 
 ```
-blkar rescue /dev/sdb rescued_data --only-pick-block meta
-```
-
-## Only want to index all SBX containers by scanning all metadata blocks
-
-blkar show mode can be configured to show all metadata blocks instead of stopping after one by supplying `--show-all` flag
-
-```
-blkar show /dev/sdb --show-all > show.log
-```
-
-## Only want to index all SBX containers by scanning all metadata blocks, but in JSON
-
-All modes in blkar support JSON output mode, including show mode
-
-So we can just add the flag to the command used above
-
-```
-blkar show /dev/sdb --show-all --json > show.json
+blkar rescue disk.img rescued_data --only-pick-block meta
 ```
