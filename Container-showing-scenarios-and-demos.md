@@ -9,9 +9,9 @@
 You can simply do
 
 ```
-blkar show --show-all /dev/sda
+blkar show --show-all disk.img
 ```
 
-The demo uses a disk image, but the operations are the same for actual disk.
+The demo uses a disk image, but the operations are the same for an actual disk (replace `disk.img` with `/dev/sda` etc).
 
 Note that show mode is restricted to metadata blocks, if you created your SBX container using without metadat blocks (i.e. via `--no-meta` flag), then your container will not be displayed here.
