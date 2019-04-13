@@ -20,11 +20,11 @@ blkar attempts to do smart output file name computation, the full decision tree 
 
 #### Error correction configuration
 
-In error correction enabled versions (17, 18, 19), $DATA SBX data blocks are followed by $PARITY SBX parity blocks, this forms a single block set. For every block set, you can lose up to $PARITY blocks. Metadata blocks are also duplicated $PARITY times as well.
+In error correction enabled versions (17, 18, 19), $DATA SBX data blocks are followed by `PARITY` SBX parity blocks, this forms a single block set. For every block set, you can lose up to `PARITY` blocks. Metadata blocks are also duplicated `PARITY` times as well.
 
 Invoke blkar calc mode(see below) for a more thorough explanation of a certain configuration, or see [here](https://github.com/darrenldl/blockyarchive/blob/master/SBX_FORMAT.md#for-versions--170x11-180x12-190x13) for more details on the container format.
 
-$BURST indicates the burst error resistance level. It essentially means the container can tolerate $PARITY burst errors in every block set, and each burst error may be up to $BURST SBX blocks. See [here](https://github.com/darrenldl/blockyarchive/blob/master/SBX_FORMAT.md#block-set-interleaving-scheme) for more details on how block sets are interleaved to achieve this.
+`BURST` indicates the burst error resistance level. It essentially means the container can tolerate `PARITY` burst errors in every block set, and each burst error may be up to `BURST` SBX blocks. See [here](https://github.com/darrenldl/blockyarchive/blob/master/SBX_FORMAT.md#block-set-interleaving-scheme) for more details on how block sets are interleaved to achieve this.
 
 #### Tables and lists
 
