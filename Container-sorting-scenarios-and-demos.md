@@ -16,6 +16,8 @@ You can supply `--dry-run` flag to sort mode and it'll only report the statistic
 
 ## You want to merge multiple corrupted copies to get a good copy
 
+[Demo](https://asciinema.org/a/1aZaXXaLs7JQxyTp5mDTtc8QN)
+
 Sort mode supports `--multi-pass` for updating the final container across multiple runs, this essentially allows you to "merge" several partially good containers together.
 
 Say we have `test.ecsbx.0`, `test.ecsbx.1`, `test.ecsbx.2` which all have varying degrees of damage upon checking with check mode, and repair mode dry run tells you they cannot be repaired successfully. Now you want to merge all of the good blocks together and see if that fixes it or allows repair mode to do something at least. You can do the following
