@@ -13,6 +13,7 @@ A lot of information has been added recently, but still more areas to be filled 
   - [Calc mode basics](Calc-mode-basics)
 - Viewing metadata of container
   - [Show mode basics](Show-mode-basics)
+  - [Container showing scenarios and demos](Container-showing-scenarios-and-demos)
 - Decoding container
   - [Decode mode basics](Decode-mode-basics)
   - [Data decoding scenarios-and-demos](Data-decoding-scenarios-and-demos)

@@ -1,0 +1,15 @@
+## Basic show
+
+[Demo](https://asciinema.org/a/B1SOBl4isC24FPRgF8hpArhTk)
+
+## See what SBX containers disk or disk image contains, if any
+
+[Demo](https://asciinema.org/a/PGoomOEjhErjg2yPl5xkGrgSL)
+
+You can simply do
+
+```
+blkar show --show-all /dev/sda
+```
+
+The demo uses a disk image, but the operations are the same for actual disk
