@@ -6,9 +6,7 @@ This page discusses scenarios related to decoding SBX containers. Not all scenar
 
 [Demo](https://asciinema.org/a/uLbHjgD9BtpJghgiImy9Zbd0b)
 
-Sort mode supports `--multi-pass` for updating the final container across multiple runs, this essentially allows you to "merge" several partially good containers together.
-
-But you don't want to do that first. Don't worry, decode mode has something similar.
+Sort mode supports this form of merging already for merging containers together, but you don't want to do that first. Don't worry, decode mode has something similar.
 
 Say if you have `test.ecsbx.0`, `test.ecsbx.1`, `test.ecsbx.2`, you can do the following
 
