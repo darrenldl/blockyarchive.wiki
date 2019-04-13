@@ -21,13 +21,13 @@ A lot of information has been added recently, but still more areas to be filled 
 - Data rescue
   - [Rescue mode basics](Rescue-mode-basics)
   - [General data rescue](General-data-rescue)
-  - [Data rescue scenarios](Data-rescue-scenarios)
+  - [Data rescue scenarios and demos](Data-rescue-scenarios-and-demos)
 - Adjusting burst error resistance level, fixing ordering, merging multiple copies of container to get a good copy
   - [Sort mode basics](Sort-mode-basics)
-  - [Container sorting scenarios](Container-sorting-scenarios)
+  - [Container sorting scenarios and demos](Container-sorting-scenarios-and-demos)
 - Repairing container
   - [Repair mode basics](Repair-mode-basics)
-  - [Data repair scenarios](Data-repair-scenarios)
+  - [Data repair scenarios and demos](Data-repair-scenarios-and-demos)
 - [FAQ](https://github.com/darrenldl/blockyarchive/wiki/FAQ)
 - [Screencasts](https://github.com/darrenldl/blockyarchive/wiki/Screencasts) (not up-to-date yet)
 
