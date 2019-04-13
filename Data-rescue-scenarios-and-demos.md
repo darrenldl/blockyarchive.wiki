@@ -2,7 +2,7 @@
 
 This page discusses scenarios related to retrieval of SBX blocks (i.e. the blocks of the SBX container). Not all scenarios are designed to be realistic, they are designed to illustrate various techniques for you to pick and apply for your specific scenario.
 
-Data rescue/repair is discussed in detail in another page.
+Data rescue/repair is discussed in detail at [General data rescue](General-data-rescue).
 
 ## DO NOT use blkar on failing media directly
 
