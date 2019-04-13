@@ -7,7 +7,7 @@ A lot of information has been added recently, but still more areas to be filled 
 - [Getting started](https://github.com/darrenldl/blockyarchive/wiki/Getting-started)
 - Encoding/archiving data
   - [Encode mode basics](Encode-mode-basics)
-  - [Data encoding scenarios](Data-encoding-scenarios)
+  - [Data encoding scenarios and demos](Data-encoding-scenarios-and-demos)
   - [Extremely resilient archive](Extremely-resilient-archive)
 - Picking suitable parameters
   - [Calc mode basics](Calc-mode-basics)
@@ -15,7 +15,7 @@ A lot of information has been added recently, but still more areas to be filled 
   - [Show mode basics](Show-mode-basics)
 - Decoding container
   - [Decode mode basics](Decode-mode-basics)
-  - [Data decoding scenarios](Data-decoding-scenarios)
+  - [Data decoding scenarios-and-demos](Data-decoding-scenarios-and-demos)
 - Checking container
   - [Check mode basics](Check-mode-basics)
 - Data rescue
