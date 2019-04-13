@@ -29,7 +29,7 @@ A lot of information has been added recently, but still more areas to be filled 
   - [Repair mode basics](Repair-mode-basics)
   - [Data repair scenarios and demos](Data-repair-scenarios-and-demos)
 - [FAQ](https://github.com/darrenldl/blockyarchive/wiki/FAQ)
-- [Screencasts](https://github.com/darrenldl/blockyarchive/wiki/Screencasts) (not up-to-date yet)
+- [Resources](Resources)
 
 ## Contributions
 
