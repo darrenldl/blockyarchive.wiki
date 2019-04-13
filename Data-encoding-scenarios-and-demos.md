@@ -2,6 +2,10 @@
 
 This page discuss scenarios related to encoding of data. Not all scenarios are designed to be realistic, they are designed to illustrate various techniques for you to pick and apply for your specific scenario.
 
+## Default encoding
+
+[![asciicast](https://asciinema.org/a/240629.svg)](https://asciinema.org/a/240629)
+
 ## Encoding a single file with no forward error correction
 
 Sometimes the file itself already has forward error correction, or you just want a very quick encoding for temporary storage/transfer where you can tolerate slight losses, but sector level recoverability is still desirable.
@@ -14,7 +18,7 @@ Suppose the file is called `something.png`, then we can do the following for exa
 blkar encode --sbx-version 1 something.png
 ```
 
-This uses SBX version 1, the default hashing algorithm (SHA256), and outputs to `something.png.sbx`. If blkar detects `something.png.sbx` exists already, it will prompt you and terminate. If you wish to overwrite the destination file, you can supply the `-f` (or `--force`) flag.
+This uses SBX version 1, the default hashing algorithm (SHA256), and outputs to `something.png.sbx`.
 
 ## Encoding multiple files by encoding data from stdin
 
