@@ -24,6 +24,8 @@ This uses SBX version 1, the default hashing algorithm (SHA256), and outputs to 
 
 ## Encoding multiple files by encoding data from stdin
 
+[Demo](https://asciinema.org/a/LO5Ps8MP6UH0Umv42XBw56mZy)
+
 blkar cannot archive multiple files together, so you'll need to use things like tar to bundle files together first.
 
 However, blkar encode mode supports receiving input from stdin since 2.1.0, so you can do this in one go easily
