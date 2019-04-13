@@ -4,9 +4,11 @@ This page discuss scenarios related to encoding of data. Not all scenarios are d
 
 ## Default encoding
 
-[![asciicast](https://asciinema.org/a/240629.svg)](https://asciinema.org/a/240629)
+[Demo](https://asciinema.org/a/Tw6OkyUpKZ3oaY7idaSndvJa9)
 
 ## Encoding a single file with no forward error correction
+
+[Demo](https://asciinema.org/a/3sKoSbla2DVU0Df4Jvuud5m8R)
 
 Sometimes the file itself already has forward error correction, or you just want a very quick encoding for temporary storage/transfer where you can tolerate slight losses, but sector level recoverability is still desirable.
 
