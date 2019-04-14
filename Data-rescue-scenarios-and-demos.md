@@ -133,11 +133,13 @@ If `rescue.log` already exists, then blkar will try to parse it and skip to the 
 
 blkar updates the log file roughly once every second.
 
-## Only want to rescue SBX container of certain uid
+## Only want to rescue SBX container of certain UID
+
+[Demo](https://asciinema.org/a/bl1wMgYz7uMsqZaep4dPgnuRV)
 
 blkar rescue mode provides `--only-pick-uid` option which you can use pick the uid of the container blocks to look for
 
-This is useful when you know the uid of the container of interest, and the medium has a bunch of other containers you don't care
+This is useful when you know the uid of the container of interest, and the medium has a bunch of other containers you don't care.
 
 Say you know the uid is DEADBEEF0001, then you can use command like
 
