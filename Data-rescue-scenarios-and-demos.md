@@ -113,6 +113,8 @@ The demo uses a small disk image (~200MiB) rather than a 1.5 TB disk image, but 
 
 ## Resuming from interruptions
 
+[Demo](https://asciinema.org/a/ex0TgdDN4WPVQ6Ltmq9LokhLe)
+
 blkar handles Ctrl-C gracefully in all modes, including rescue mode. In particular, rescue mode can resume from interruption if you specified a log file to use in the runs (similar to ddrescue).
 
 You can specify the log file to use as the third parameter, like
