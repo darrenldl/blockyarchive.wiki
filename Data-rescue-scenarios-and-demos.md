@@ -147,7 +147,7 @@ Say you know the uid is DEADBEEF0001, then you can use command like
 blkar rescue disk.img rescued_data --only-pick-uid DEADBEEF0001
 ```
 
-## Only want to rescue all metadata blocks just to survey the containers that are stored
+## Only want to rescue all metadata blocks
 
 blkar rescue mode provides `--only-pick-block` option which you can use pick the type of the container blocks to look for. The type can be `any`, `meta`, or `data`.
 
