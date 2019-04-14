@@ -10,7 +10,7 @@ EC-SeqBox/ECSBX containers are considered as SeqBox/SBX containers as well, so i
 
 - [Getting started](https://github.com/darrenldl/blockyarchive/wiki/Getting-started)
 - [General data rescue](General-data-rescue)
-  - This is about using a combination of blkar modes for getting back your SBX container back in general
+  - This is about using a combination of blkar modes for getting back your SBX encoded data in general
   - See the **Data retrieval from (corrupted) medium** and **Repairing container** for more information on the modes individually
 - Encoding/archiving data
   - [Encode mode basics](Encode-mode-basics)
