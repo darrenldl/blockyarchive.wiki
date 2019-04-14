@@ -95,6 +95,8 @@ TODO - not really sure how UDF file system works, if you are familiar with UDF a
 
 ## SBX container is certain to be in some range of the image, want to avoid scanning the entire image
 
+[Demo](https://asciinema.org/a/CNTQhYpJefHGnf3U3ko15McrV)
+
 Say we started with a disk with 3 partitions of sizes 500GiB, 100GiB, 400GiB, and 500GiB unused space, and we are certain we only stored the SBX containers of interest in the second partition (100GiB). Unfortunately the partition table became corrupted, and we cannot point blkar to the partition directly. However, scanning the entire disk is a major waste of time, since only 100GiB of it may actually contain the SBX containers.
 
 We can utilise `--from` and `--to` flags to aid us
@@ -106,6 +108,8 @@ blkar rescue disk.img rescued_data \
 ```
 
 `--from` and `--to` round down the number to closest multiple of 128 for alignment unless `--force-misalign` is supplied, so don't worry too much if the numbers provided are a bit off.
+
+The demo uses a small disk image (~200MiB) rather than a 1.5 TB disk image, but demonstrates the same idea.
 
 ## Resuming from interruptions
 
