@@ -1,10 +1,8 @@
 ## Purpose
 
-This page only gives you the general instruction and direction. If you are interested in examples of specific scenarios and potential solutions, see [Data rescue scenarios and demos](Data-rescue-scenarios-and-demos).
+This page only gives you the general instruction and direction. If you are interested in examples of specific scenarios and potential solutions, see [Data rescue scenarios and demos](Data-rescue-scenarios-and-demos) and [Data repair scenarios and demos](Data-repair-scenarios-and-demos).
 
-## Data retrieval
-
-### If your drive is failing
+## If your drive is failing
 
 **DO NOT** use blkar directly to try to read data from a failing drive
 
@@ -49,5 +47,3 @@ blkar repair rescued_data/UID.sorted
 ```
 
 You can also supply `--dry-run` flag to test if the container is actually repairable first to avoid blkar damaging the container.
-
-See [Data repair scenarios and demos](Data-repair-scenarios-and-demos) for more information.
