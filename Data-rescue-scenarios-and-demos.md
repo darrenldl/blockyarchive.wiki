@@ -81,6 +81,8 @@ blkar rescue /dev/sdb rescued_data --from 123 --force-misalign
 
 ## SBX container on disk image but off by some bytes (not aligned at sector sized blocks)
 
+[Demo](https://asciinema.org/a/6ffw25E1jXKZ8r86ZhfzukPBm)
+
 Say one appended disk image to a non-empty file accidentally, but stripping the first few bytes is too expensive to do as you need to create a new file essentially, so obviously it would be best if blkar can tackle misalignment issues
 
 Similar to the above scenario's misaligned case, we can use the following command, assuming we're off by 123 bytes
