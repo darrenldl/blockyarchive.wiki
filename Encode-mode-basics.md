@@ -39,9 +39,9 @@ Table of features of the different features. The table can also be seen by invok
 | 18 (0x12)           | 128 bytes      | yes         | supported              | .ecsbx         |
 | 19 (0x13)           | 4096 bytes     | yes         | supported              | .ecsbx         |
 
-Details of default option : sbx-version=17, rs-data=10, rs-parity=2, burst=10
+Details of default option: sbx-version=17, rs-data=10, rs-parity=2, burst=10
 
-List of hash algorithms supported : `sha1`, `sha256(default)`, `sha512`, `blake2b-512`.
+List of hash algorithms supported: `sha1`, `sha256(default)`, `sha512`, `blake2b-512`.
 
 The list can also be seen by invoking `blkar encode --help`.
 

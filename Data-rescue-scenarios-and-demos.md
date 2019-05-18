@@ -23,7 +23,7 @@ where `rescued_data` stores the rescued containers, and `rescue.log` is the log 
 
 ## SBX container stored in supported file system, file system became corrupted
 
-Demo : See the demo for **Want to rescue SBX containers from disk image**.
+Demo: See the demo for **Want to rescue SBX containers from disk image**.
 
 Since the partition table is intact, we can still rely on the partition names.
 
@@ -37,7 +37,7 @@ The retrieved SBX blocks are stored in the `rescued_data` directory
 
 ## SBX container stored in supported file system, partition table became corrupted or wiped
 
-Demo : See the demo for **Want to rescue SBX containers from disk image**.
+Demo: See the demo for **Want to rescue SBX containers from disk image**.
 
 Similar to the above case, except we supply the disk directly for blkar to scan.
 
@@ -49,7 +49,7 @@ blkar rescue /dev/sdb rescued_data
 
 ## SBX container written into disk directly using tools like dd
 
-Demo : See the demo for **Want to rescue SBX containers from disk image**.
+Demo: See the demo for **Want to rescue SBX containers from disk image**.
 
 Nothing prevents you from writing the SBX container directly into the medium, using command like
 
@@ -65,7 +65,7 @@ blkar rescue /dev/sdb rescued_data
 
 ## SBX container written into disk directly using tools like dd, but misaligned
 
-Demo : See demo for **SBX container on disk image but off by some bytes (not aligned at sector sized blocks)**.
+Demo: See demo for **SBX container on disk image but off by some bytes (not aligned at sector sized blocks)**.
 
 If the write is not aligned, e.g. you used some command like
 
