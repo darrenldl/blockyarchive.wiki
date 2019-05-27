@@ -21,6 +21,9 @@ EC-SeqBox/ECSBX containers are considered as SeqBox/SBX containers as well, so i
 - Viewing metadata of container
     - [Show mode basics](Show-mode-basics)
     - [Container showing scenarios and demos](Container-showing-scenarios-and-demos)
+- Updating metadata of container
+    - [Update mode basics](Update-mode-basics)
+    - [Update scenarios and demos](Update-scenarios-and-demos.md)
 - Decoding container
     - [Decode mode basics](Decode-mode-basics)
     - [Data decoding scenarios-and-demos](Data-decoding-scenarios-and-demos)
