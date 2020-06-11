@@ -44,7 +44,7 @@ The check and repair modes are the most useful modes for maintenance of the cont
 
 `blkar check foo.sbx` only checks for validity of the individual SBX blocks in the containers, and does not take any forward error correction schemes into account.
 
-`blkar repair foo.sbx` tries to repair the container if error correction is enabled for the version, and exits otherwise. You may need to sort the container first before repairing as repair mode assumes the container to be well ordered.
+`blkar repair foo.sbx` tries to repair the container if error correction is enabled for the version, and exits otherwise. You may need to sort the container first (via `sort` mode) before repairing as repair mode assumes the container to be well ordered.
 
 ## Data rescue
 
