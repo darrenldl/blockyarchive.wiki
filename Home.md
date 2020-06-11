@@ -40,7 +40,7 @@ EC-SeqBox/ECSBX containers are considered as SeqBox/SBX containers as well, so i
     - [Data repair scenarios and demos](Data-repair-scenarios-and-demos)
 - [FAQ](https://github.com/darrenldl/blockyarchive/wiki/FAQ)
 - Resources
-    - [Simple file server using blkar as backend](https://github.com/darrenldl/blockystore)
+    - ~~[Simple file server using blkar as backend](https://github.com/darrenldl/blockystore)~~
     - [Demo scripts](Demo-scripts)
 
 ## Contributions
